@@ -178,6 +178,14 @@ main.wrap{padding-top:24px;padding-bottom:48px}
 .tag.gold{background:var(--gold-soft);color:var(--gold)}
 .tag.neutral{background:var(--surface2);color:var(--ink2);font-weight:500}
 .tag.new{background:var(--maroon);color:#fff;font-size:10px;padding:1px 6px;text-transform:uppercase}
+.stream-pill{display:inline-flex;align-items:center;gap:5px;padding:2px 8px;border-radius:6px;font-size:11px;font-weight:600;white-space:nowrap}
+.stream-pill.reg{background:#EEF2FB;color:var(--navy);border:1px solid rgba(22,43,102,.18)}
+.stream-pill.rbi{background:#FEF6E6;color:var(--gold);border:1px solid rgba(147,89,10,.24)}
+.split-badge{display:inline-flex;align-items:center;gap:6px;font:600 11px var(--f-display);padding:2px 8px;border-radius:6px;background:var(--surface2);color:var(--ink2)}
+.split-badge.reg{background:var(--navy-soft);color:var(--navy)}
+.split-badge.rbi{background:var(--gold-soft);color:var(--gold)}
+.split-sub{font-size:11.5px;color:var(--mute);display:inline-flex;gap:8px;align-items:center;margin-top:3px}
+.split-sub b{color:var(--ink);font-weight:600}
 
 /* Panels & charts */
 .panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px;flex-wrap:wrap;min-height:34px}
@@ -401,11 +409,16 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
   <div class="filterbar-in">
     <div class="filter-left">
       <div class="seg" id="winSeg" role="group" aria-label="Time Window"></div>
+      <div class="seg" id="streamSeg" role="group" aria-label="Source Stream">
+        <button class="on" data-st="all">All Streams</button>
+        <button data-st="registry">Market Registry</button>
+        <button data-st="rbi_reg">RBI &amp; Reg</button>
+      </div>
       <select class="sel" id="entitySel" aria-label="Vayana Entity">
         <option value="all">All Vayana Entities</option>
         <option value="Core_SCF_NBFC">Core SCF &amp; NBFC</option>
-        <option value="VTX_CrossBorder">VTX Cross-Border</option>
-        <option value="Rubix_Risk">Rubix Risk Data</option>
+        <option value="VTX_CrossBorder">VTX &amp; Hylobiz</option>
+        <option value="Rubix_Risk">Rubix &amp; CollectrIQ</option>
         <option value="Compliance_Payments">Compliance &amp; Pay</option>
       </select>
       <select class="sel" id="capSel" aria-label="Capital Class">
@@ -474,11 +487,18 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
         <div class="stage-title-wrap">
           <h2 class="stage-title">Priority Decisions</h2>
         </div>
-        <div class="seg" id="decFilterSeg">
-          <button class="on" data-df="all">All</button>
-          <button data-df="offense">Offense</button>
-          <button data-df="defense">Defense</button>
-          <button data-df="ecosystem">Ecosystem</button>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+          <div class="seg" id="decStreamSeg">
+            <button class="on" data-dst="all">All Streams</button>
+            <button data-dst="registry">Registry</button>
+            <button data-dst="rbi_reg">RBI &amp; Reg</button>
+          </div>
+          <div class="seg" id="decFilterSeg">
+            <button class="on" data-df="all">All</button>
+            <button data-df="offense">Offense</button>
+            <button data-df="defense">Defense</button>
+            <button data-df="ecosystem">Ecosystem</button>
+          </div>
         </div>
       </div>
       <div id="decList"></div>
@@ -491,20 +511,34 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
       <div class="stage-head">
         <div class="stage-title-wrap">
           <h2 class="stage-title">Commercial Lead Pipeline</h2>
+          <span class="split-badge reg" id="offRegCnt">0 Registry</span>
+          <span class="split-badge rbi" id="offRbiCnt">0 RBI &amp; Reg</span>
         </div>
         <div id="offPitchPills" style="display:flex;gap:6px;flex-wrap:wrap"></div>
       </div>
       <div class="grid g4" id="offFunnel"></div>
     </div>
 
-    <div class="stage">
+    <div class="stage" id="offRegStage">
       <div class="stage-head">
         <div class="stage-title-wrap">
-          <h2 class="stage-title">Funded Prospects Seeking Deployment</h2>
+          <h2 class="stage-title">Part 1 · Market &amp; Source Registry Prospects</h2>
+          <span class="stream-pill reg">Press · Ratings · DFI Portals</span>
         </div>
-        <span class="stage-note">Banks &amp; NBFC-ICCs tagged for RBI CLA Co-Lending · SFBs routed to SCF Panel &amp; FI Tech</span>
+        <span class="stage-note">Funded NBFCs, SFBs &amp; B2B Anchors · Banks/NBFCs → RBI CLA · SFBs → SCF Panel &amp; FI Tech</span>
       </div>
-      <div class="card tw" id="offTable"></div>
+      <div class="card tw" id="offRegTable"></div>
+    </div>
+
+    <div class="stage" id="offRbiStage">
+      <div class="stage-head">
+        <div class="stage-title-wrap">
+          <h2 class="stage-title">Part 2 · RBI ECB &amp; Statutory NBFC Filings</h2>
+          <span class="stream-pill rbi">RBI ECB · Statutory Filings</span>
+        </div>
+        <span class="stage-note">Verified NBFC &amp; FI foreign on-lending debt logged directly from RBI monthly ECB disclosures</span>
+      </div>
+      <div class="card tw" id="offRbiTable"></div>
     </div>
   </section>
 
@@ -514,6 +548,8 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
       <div class="stage-head">
         <div class="stage-title-wrap">
           <h2 class="stage-title">Peer War-Chest Benchmark</h2>
+          <span class="split-badge reg" id="defRegCnt">0 Registry</span>
+          <span class="split-badge rbi" id="defRbiCnt">0 RBI / Exchange</span>
         </div>
         <div class="legend" style="margin:0">
           <span><i style="background:#CBD3E6"></i>Standing Disclosed Capital</span>
@@ -523,14 +559,26 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
       <div class="card pad" id="peerChart"></div>
     </div>
 
-    <div class="stage">
+    <div class="stage" id="defRegStage">
       <div class="stage-head">
         <div class="stage-title-wrap">
-          <h2 class="stage-title">Competitor Matrix by Vayana Arena</h2>
+          <h2 class="stage-title">Part 1 · Competitor Matrix &amp; Market Registry Moves</h2>
+          <span class="stream-pill reg">Market &amp; Source Registry</span>
         </div>
-        <span class="stage-note">Standing capital + 90D live pulse with verified source links</span>
+        <span class="stage-note">Standing capital + 90D live pulse across Core SCF, VTX/Hylobiz, Rubix/CollectrIQ &amp; Compliance</span>
       </div>
       <div class="card tw" id="defTable"></div>
+    </div>
+
+    <div class="stage" id="defRbiStage">
+      <div class="stage-head">
+        <div class="stage-title-wrap">
+          <h2 class="stage-title">Part 2 · Peer Regulatory, Exchange &amp; RBI Filings</h2>
+          <span class="stream-pill rbi">RBI · NSE/BSE · IFSCA</span>
+        </div>
+        <span class="stage-note">Mainboard migrations, RBI NBFC/TReDS/Factoring nods, IFSCA ITFS updates &amp; peer ECBs</span>
+      </div>
+      <div class="card tw" id="defRbiTable"></div>
     </div>
   </section>
 
@@ -568,19 +616,35 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
       </div>
     </div>
 
+    <div class="stage" id="ecoRbiStage">
+      <div class="stage-head">
+        <div class="stage-title-wrap">
+          <h2 class="stage-title">Part 1 · RBI, IFSCA &amp; SEBI Policy &amp; Regulatory Stream</h2>
+          <span class="stream-pill rbi" id="ecoRbiCnt">0 Filings</span>
+        </div>
+        <span class="stage-note">Capital-shaping circulars: TReDS/MSMED 2026, RBI CLA Co-Lending, CGTMSE, IFSCA ITFS &amp; NBFC norms</span>
+      </div>
+      <div class="card tw" id="ecoRbiTable"></div>
+    </div>
+
     <div class="stage">
       <div class="stage-head">
         <div class="stage-title-wrap">
-          <h2 class="stage-title">Verified Evidence Ledger</h2>
+          <h2 class="stage-title">Part 2 · Verified Evidence Ledger (All Streams)</h2>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+          <div class="seg" id="ledStreamSeg">
+            <button class="on" data-lst="all">All Streams</button>
+            <button data-lst="registry">Registry</button>
+            <button data-lst="rbi_reg">RBI &amp; Reg</button>
+          </div>
           <div class="seg" id="ledDirSeg">
             <button class="on" data-ld="all">All</button>
             <button data-ld="offense">Offense</button>
             <button data-ld="defense">Defense</button>
             <button data-ld="ecosystem">Ecosystem</button>
           </div>
-          <input class="inp" id="ledSearch" placeholder="Search company, investor..." style="width:210px">
+          <input class="inp" id="ledSearch" placeholder="Search company, investor..." style="width:200px">
           <button class="btn" id="btnCsv">Export CSV</button>
         </div>
       </div>
@@ -614,14 +678,26 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
       </div>
     </div>
 
-    <div class="stage">
+    <div class="stage" id="funRegStage">
       <div class="stage-head">
         <div class="stage-title-wrap">
-          <h2 class="stage-title">Auto-Scored Investor Target Shortlist</h2>
+          <h2 class="stage-title">Part 1 · Auto-Scored Named Investor Target Shortlist</h2>
+          <span class="stream-pill reg">Named PEs · VCs · DFIs · Debt Funds</span>
         </div>
-        <span class="stage-note">Click any deal name to open source · Equity conflicts flagged · Debt &amp; DFI carry zero penalty</span>
+        <span class="stage-note">Generic RBI lender buckets excluded · Click any deal for source · Equity conflicts flagged</span>
       </div>
       <div class="card tw" id="funShortlist"></div>
+    </div>
+
+    <div class="stage" id="funRbiStage">
+      <div class="stage-head">
+        <div class="stage-title-wrap">
+          <h2 class="stage-title">Part 2 · RBI ECB Foreign Debt Benchmark (Macro Treasury View)</h2>
+          <span class="stream-pill rbi">RBI Monthly ECB Ledger</span>
+        </div>
+        <span class="stage-note">Overseas debt flows into Indian NBFCs/FIs grouped by official RBI lender category for CFO benchmarking</span>
+      </div>
+      <div class="card tw" id="funRbiBench"></div>
     </div>
   </section>
 </main>
@@ -677,7 +753,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
       <div id="n8nKeyGroup">
         <label class="fld-lbl" for="n8nKey">API Key Secret (VAYANA_INTEL_API_KEY)</label>
         <div class="pw-wrap">
-          <input class="inp mono" id="n8nKey" type="password" placeholder="Paste your x-api-key secret" autocomplete="off">
+          <input class="inp mono" id="n8nKey" type="password" placeholder="Default in v8 n8n: vayana-intel-2026" autocomplete="off">
           <button class="pw-toggle" id="btnToggleKey" type="button">Show</button>
         </div>
       </div>
@@ -775,9 +851,14 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
             <option value="debt_line">Debt / NCD / ECB</option>
             <option value="securitisation">Securitisation PTC</option>
             <option value="mna">M&amp;A / Listing</option>
+            <option value="policy_rule">Policy Rule</option>
           </select>
-          <input class="inp" id="tipAmt" type="number" placeholder="Amount in ₹ Cr (optional)">
+          <select class="inp" id="tipStream">
+            <option value="registry">Stream: Market Registry</option>
+            <option value="rbi_reg">Stream: RBI &amp; Regulatory</option>
+          </select>
         </div>
+        <input class="inp" id="tipAmt" type="number" placeholder="Amount in ₹ Cr (optional)">
         <input class="inp" id="tipInv" placeholder="Investors / Lenders (comma-separated)">
         <button class="btn primary" id="btnSubmitTip">Submit to Queue</button>
         <div id="tipMsg" class="sub"></div>
@@ -785,10 +866,10 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
     </div>
 
     <div id="ops-feed" style="display:none">
-      <p class="sub" style="margin:0 0 12px">Connect your n8n webhook backed by <code>vmi_capital_events</code>, <code>vmi_decision_states</code>, and <code>vmi_pipeline_runs</code>.</p>
+      <p class="sub" style="margin:0 0 12px">Connect your n8n webhook backed by <code>fci_deals_ledger</code>, <code>fci_team_decisions</code>, and <code>fci_sync_logs</code>.</p>
       <div class="form-stack">
         <input class="inp" id="cfgUrl" placeholder="https://your-n8n-host/webhook/vayana-intel-feed">
-        <input class="inp" id="cfgKey" type="password" placeholder="x-api-key header secret">
+        <input class="inp" id="cfgKey" type="password" placeholder="x-api-key secret (default: vayana-intel-2026)">
         <div style="display:flex;gap:8px">
           <button class="btn primary" id="btnSaveFeed">Save &amp; Sync</button>
           <button class="btn" id="btnUseSample">Use Sample Data</button>
@@ -816,8 +897,8 @@ const SAMPLE_AS_OF = '2026-12-14';
 let AS_OF = SAMPLE_AS_OF;
 const ENTITIES = {
   Core_SCF_NBFC: 'Core SCF & NBFC',
-  VTX_CrossBorder: 'VTX Cross-Border',
-  Rubix_Risk: 'Rubix Risk Data',
+  VTX_CrossBorder: 'VTX & Hylobiz',
+  Rubix_Risk: 'Rubix & CollectrIQ',
   Compliance_Payments: 'Compliance & Pay'
 };
 const CAP_LABELS = {
@@ -1206,25 +1287,23 @@ const SAMPLE_QUEUE = [
 ];
 
 const SOURCE_REGISTRY = [
-  ['RBI Press & Notifications','L3 · RSS','Ecosystem / Defense','https://rbi.org.in/notifications_rss.xml',18],
-  ['RBI Monthly ECB Ledger','L3 · Scrape','Offense / Fundraise','https://rbi.org.in/Scripts/ECBView.aspx',12],
-  ['IFSCA GIFT City Circulars','L3 · Scrape','Defense (VTX)','https://ifsca.gov.in/',6],
-  ['NSE & BSE Filings','L3 · RSS','Defense / Fundraise','https://nsearchives.nseindia.com/content/RSS/Online_announcements.xml',24],
-  ['ICRA, CRISIL & Ind-Ra','L3 · Scrape','Offense / Fundraise','https://www.icra.in/Rating/AllRatingRationales',34],
-  ['CARE & Acuité Ratings','L3 · Scrape','Offense','https://www.careratings.com/',8],
-  ['IFC, BII, SIDBI & SMBC','L3 · Scrape','Fundraise / Ecosystem','https://www.smbc-asiarising.vc/news/',16],
-  ['Entrackr Fintrackr','L2 · Scrape','All 4 Directions','https://entrackr.com/fintrackr',15],
-  ['Inc42, ETtech, ET BFSI, Mint','L2 · RSS','Offense / Defense','https://inc42.com/feed/',53],
-  ['6 Google News Query Packs','L2 · GNews RSS','Peers, Backers, Debt','https://news.google.com/',78]
+  ['RBI Press & Notifications','L3 · RBI & Reg','Ecosystem / Defense','https://rbi.org.in/notifications_rss.xml',18],
+  ['RBI Monthly ECB Ledger (NBFC-Only)','L3 · RBI & Reg','Offense / Treasury','https://rbi.org.in/Scripts/ECBView.aspx',8],
+  ['IFSCA GIFT City Circulars','L3 · RBI & Reg','VTX / Policy','https://ifsca.gov.in/',6],
+  ['SEBI, NSE & BSE Filings','L3 · RBI & Reg','Defense / Fundraise','https://nsearchives.nseindia.com/content/RSS/Online_announcements.xml',24],
+  ['ICRA, CRISIL, Ind-Ra, CARE & Acuité','L3 · Registry','Offense / Fundraise','https://www.icra.in/Rating/AllRatingRationales',34],
+  ['IFC, FMO, ADB, DEG, BII, SIDBI & SMBC','L3 · Registry','Fundraise / Ecosystem','https://www.smbc-asiarising.vc/news/',18],
+  ['Inc42, ETtech, ET BFSI, Mint, BS, FE','L2 · Registry','Offense / Defense','https://inc42.com/feed/',72],
+  ['14 Vayana-Group GNews Packs (Core, B2B Anchors, Rubix/CollectrIQ, VTX/Hylobiz, TReDS, Atlas)','L2 · Registry','All 4 Pillars','https://news.google.com/',140]
 ];
 
 // ============================================================================
 // 2. STATE & HELPERS
 // ============================================================================
 const S = {
-  view:'overview', win:30, entity:'all', cap:'all',
+  view:'overview', win:30, stream:'all', entity:'all', cap:'all',
   cellFilter:null, unreadOnly:false, tlMode:'count',
-  decFilter:'all', offPitch:'all', ledDir:'all', ledSearch:'', ledOpen:null,
+  decFilter:'all', decStream:'all', offPitch:'all', ledDir:'all', ledStream:'all', ledSearch:'', ledOpen:null,
   backerFilter:null, funTrack:'all', opsTab:'queue',
   live:false, syncing:false, feed:null, err:'', lastSyncAt:null, lastLatencyMs:null, syncTimer:null,
   cfg:{ url:'', key:'', authMode:'header', intervalMs:600000, decideUrl:'', reviewUrl:'', tipUrl:'' },
@@ -1274,13 +1353,29 @@ function primaryUrl(e) {
   return ev ? ev.url : '';
 }
 
+const RBI_STREAM_RE = /\b(rbi|sebi|ifsca|nse|bse|ecb)\b|rbi\.org\.in|sebi\.gov\.in|ifsca\.gov\.in|nseindia\.com|bseindia\.com/i;
+const GENERIC_RBI_LENDER_RE = /undisclosed|public markets|icra rated|foreign equity holder|non-resident financial institution|financial institution in ifsc|others\s*\(specify\)|foreign commercial lender|foreign commercial bank|supplier.*credit|overseas lender|official filing/i;
+
+function getStream(e){
+  if(e && (e.source_stream === 'rbi_reg' || e.source_stream === 'registry')) return e.source_stream;
+  const evText = (e && Array.isArray(e.evidence)) ? e.evidence.map(x=>(x.publisher||'')+' '+(x.url||'')).join(' ') : '';
+  return (e && (e.capital_class === 'policy_rule' || RBI_STREAM_RE.test(evText))) ? 'rbi_reg' : 'registry';
+}
+function streamBadge(e){
+  const st = getStream(e);
+  return st === 'rbi_reg'
+    ? '<span class="stream-pill rbi">RBI &amp; Reg</span>'
+    : '<span class="stream-pill reg">Registry</span>';
+}
+
 function getAll(){ return (S.live&&S.feed&&Array.isArray(S.feed.events))?S.feed.events:S.localEvents.filter(e=>e.status!=='rumoured'&&e.review_status!=='rejected'); }
 function getQueue(){ return (S.live&&S.feed)?[...(S.feed.rumoured_pipeline||[]),...(S.feed.review_queue||[])]:S.localQueue; }
 function matchCap(e,c){ return c==='all'?true:c==='debt'?isDebt(e.capital_class):c==='mna'?isMna(e.capital_class):e.capital_class===c; }
-function getFiltered(ignoreWin=false,ignoreCell=false){
+function getFiltered(ignoreWin=false,ignoreCell=false,ignoreStream=false){
   const cut = S.win>=9999?'2000-01-01':sh(S.win);
   return getAll().filter(e=>{
     if(!ignoreWin && e.event_date<cut) return false;
+    if(!ignoreStream && S.stream!=='all' && getStream(e)!==S.stream) return false;
     if(S.entity!=='all' && e.vayana_entity!==S.entity) return false;
     if(!matchCap(e,S.cap)) return false;
     if(S.unreadOnly && !isUnread(e)) return false;
@@ -1313,7 +1408,7 @@ function buildInvestorRadar(){
 
   all18.forEach(e=>{
     (e.investors||[]).forEach(inv=>{
-      if(!inv.name||/undisclosed|public markets|icra rated/i.test(inv.name)) return;
+      if(!inv.name||inv.is_rbi_category||inv.role==='lender_category'||GENERIC_RBI_LENDER_RE.test(inv.name)) return;
       const k = inv.name.trim(), amt = Number(e.amount_inr_cr)||0;
       const isD = isDebt(e.capital_class), isE = e.capital_class==='equity'||e.capital_class==='mna';
       const isVB = inv.is_vayana_backer||VAYANA_BACKERS.some(b=>b.regex.test(k));
@@ -1374,6 +1469,7 @@ function buildInvestorRadar(){
 function renderChrome(){
   const wins=[[3,'72h'],[15,'15D'],[30,'30D'],[90,'90D'],[365,'12M'],[9999,'All']];
   $('winSeg').innerHTML = wins.map(([v,l])=>`<button class="${S.win===v?'on':''}" data-win="${v}">${l}</button>`).join('');
+  document.querySelectorAll('#streamSeg button').forEach(b=>b.classList.toggle('on', b.dataset.st===S.stream));
   $('entitySel').value = S.entity;
   $('capSel').value = S.cap;
   $('liveDot').className = 'status-dot' + (S.syncing ? ' syncing' : S.err ? ' err' : S.live ? '' : ' sample');
@@ -1396,6 +1492,7 @@ function renderChrome(){
   $('opsQcnt').textContent = q.length;
 
   const chips=[];
+  if(S.stream!=='all') chips.push(`<span class="filter-chip" data-clear="stream">${S.stream==='rbi_reg'?'RBI &amp; Reg':'Market Registry'} ✕</span>`);
   if(S.cellFilter) chips.push(`<span class="filter-chip" data-clear="cell">${ENTITIES[S.cellFilter.entity]} · ${S.cellFilter.dir} ✕</span>`);
   if(S.unreadOnly) chips.push(`<span class="filter-chip" data-clear="unread">Unread only ✕</span>`);
   if(S.backerFilter){
@@ -1454,7 +1551,7 @@ function renderOverview(){
         <div><small>Last 30D</small><b>${c30.length}</b></div>
       </div>
       <div class="tl-foot">
-        <span>Lifetime <strong>${lifeTotal}</strong></span>
+        <span>Lifetime <strong>${lifeTotal}</strong> (${am && am.total_registry!=null ? am.total_registry : all.filter(e=>getStream(e)==='registry').length} Reg · ${am && am.total_rbi_reg!=null ? am.total_rbi_reg : all.filter(e=>getStream(e)==='rbi_reg').length} RBI)</span>
         <span>Eq <strong>${inrS(eqAll)}</strong></span>
         <span>Debt/PTC <strong>${inrS(dtAll)}</strong></span>
         <span>Actioned <strong>${Math.min(handled,totDec)}/${totDec}</strong></span>
@@ -1486,25 +1583,37 @@ function renderOverview(){
   const topDef = [...def].sort((a,b)=>(b.threat_level==='High')-(a.threat_level==='High')||(b.amount_inr_cr||0)-(a.amount_inr_cr||0));
   const rules = eco.filter(e=>e.capital_class==='policy_rule').length;
 
+  const offReg = off.filter(e=>getStream(e)==='registry'), offRbi = off.filter(e=>getStream(e)==='rbi_reg');
+  const defReg = def.filter(e=>getStream(e)==='registry'), defRbi = def.filter(e=>getStream(e)==='rbi_reg');
+  const ecoReg = eco.filter(e=>getStream(e)==='registry'), ecoRbi = eco.filter(e=>getStream(e)==='rbi_reg');
+
   $('dirTiles').innerHTML = `
     <article class="card bx" data-jump="offense">
       ${head('Offense · Leads','emerald',off.length,'Open Lead Desk')}
-      <div class="bx-kpi"><div class="bx-val">${inrS(sumA(off))}</div><div class="bx-sub">Fresh capital seeking deployment</div></div>
-      ${signals(topOff, e=>`${df(e.event_date)} · ${CAP_LABEL(e)}`)}
+      <div class="bx-kpi">
+        <div class="bx-val">${inrS(sumA(off))}</div>
+        <div class="bx-sub">Fresh capital seeking deployment</div>
+        <div class="split-sub"><span>Registry <b>${offReg.length}</b></span><span>·</span><span>RBI &amp; Reg <b>${offRbi.length}</b></span></div>
+      </div>
+      ${signals(topOff, e=>`${df(e.event_date)} · ${getStream(e)==='rbi_reg'?'RBI/Reg':'Registry'} · ${CAP_LABEL(e)}`)}
     </article>
     <article class="card bx" data-jump="defense">
       ${head('Defense · Peers','maroon',def.length,'Open Peer Desk')}
-      <div class="bx-kpi"><div class="bx-val">${def.filter(e=>e.threat_level==='High').length} High Threat</div><div class="bx-sub">${sumA(def)?inrS(sumA(def))+' reloaded by rivals':'Structural / listing moves'}</div></div>
-      ${signals(topDef, e=>`${df(e.event_date)} · ${CAP_LABEL(e)}`)}
+      <div class="bx-kpi">
+        <div class="bx-val">${def.filter(e=>e.threat_level==='High').length} High Threat</div>
+        <div class="bx-sub">${sumA(def)?inrS(sumA(def))+' reloaded by rivals':'Structural / listing moves'}</div>
+        <div class="split-sub"><span>Registry <b>${defReg.length}</b></span><span>·</span><span>RBI / Exch <b>${defRbi.length}</b></span></div>
+      </div>
+      ${signals(topDef, e=>`${df(e.event_date)} · ${getStream(e)==='rbi_reg'?'RBI/Exch':'Registry'} · ${CAP_LABEL(e)}`)}
     </article>
     <div class="card bx-stack">
       <article class="bx" data-jump="ecosystem">
         ${head('Ecosystem · Ledger','plum',eco.length,'Explore Ecosystem')}
-        <div class="bx-line"><div class="bx-val">${F.filter(e=>(e.investors||[]).some(i=>i.is_vayana_backer)).length} Backer Bets</div><div class="bx-sub">${rules} policy ${rules===1?'rule':'rules'} · warm intros</div></div>
+        <div class="bx-line"><div class="bx-val">${F.filter(e=>(e.investors||[]).some(i=>i.is_vayana_backer)).length} Backer Bets</div><div class="bx-sub">${ecoReg.length} Registry · ${ecoRbi.length} RBI/Policy (${rules} ${rules===1?'rule':'rules'})</div></div>
       </article>
       <article class="bx" data-jump="fundraise">
         ${head('Fundraise · 18M','navy',targets.length,'Open Investor Radar')}
-        <div class="bx-line"><div class="bx-val">${targets.length} Open Targets</div><div class="bx-sub">${invs.filter(i=>i.status.startsWith('Conflicted')).length} conflicted excluded automatically</div></div>
+        <div class="bx-line"><div class="bx-val">${targets.length} Named Targets</div><div class="bx-sub">${invs.filter(i=>i.status.startsWith('Conflicted')).length} conflicted excluded · RBI ECB benchmarked separately</div></div>
       </article>
     </div>
   `;
@@ -1618,10 +1727,10 @@ function buildDecisions(){
 }
 
 function renderDecisions(){
-  const list = buildDecisions().filter(d=>S.decState[d.event_key]!=='dismissed'&&(S.decFilter==='all'||d.primary_direction===S.decFilter));
+  const list = buildDecisions().filter(d=>S.decState[d.event_key]!=='dismissed'&&(S.decFilter==='all'||d.primary_direction===S.decFilter)&&(S.decStream==='all'||getStream(d)===S.decStream));
   if(!list.length){ $('decList').innerHTML=`<div class="card empty">No priority decisions match this filter.</div>`; return; }
   const pLbl={act:'Act Now',verify:'Verify',watch:'Watch'}, pCls={act:'defense',verify:'gold',watch:'neutral'};
-  $('decList').innerHTML = `<div class="dec-list">${list.slice(0,6).map(d=>{
+  $('decList').innerHTML = `<div class="dec-list">${list.slice(0,8).map(d=>{
     const st = S.decState[d.event_key]||'';
     const inv = (d.investors||[]).map(i=>i.name).join(', ')||'Official Filing';
     const special = (d.secondary_tags||[]).find(t=>/warm|overlap/i.test(t));
@@ -1629,6 +1738,7 @@ function renderDecisions(){
       <div class="dec-left">
         <span class="tag ${pCls[d.pri]}">${pLbl[d.pri]}</span>
         <span class="tag ${d.primary_direction}">${d.primary_direction}</span>
+        ${streamBadge(d)}
         ${isNew72h(d)?'<span class="tag new">NEW</span>':''}
       </div>
       <div>
@@ -1652,32 +1762,54 @@ function renderDecisions(){
   }).join('')}</div>`;
 }
 
-// VIEW 2: OFFENSE (Now includes explicit Source column!)
+// VIEW 2: OFFENSE — Dual-Stream Split (Part 1: Market Registry Prospects · Part 2: RBI ECB & Statutory NBFC Filings)
 function renderOffense(){
   const allOff = getFiltered().filter(e=>e.primary_direction==='offense');
   const pitches=['all','RBI CLA Co-Lending','SCF Financier Panel','Rubix EWS','Atlas GST API'];
   $('offPitchPills').innerHTML = pitches.map(p=>`<button class="btn ${S.offPitch===p?'on':''}" data-pitch="${esc(p)}">${p==='all'?'All Pitches':p}</button>`).join('');
   const rows = S.offPitch==='all'?allOff:allOff.filter(e=>(e.vayana_pitch_fit||[]).some(x=>x.includes(S.offPitch.split(' ')[0])));
+  const regRows = rows.filter(e=>getStream(e)==='registry');
+  const rbiRows = rows.filter(e=>getStream(e)==='rbi_reg');
+
+  $('offRegCnt').textContent = pl(regRows.length, 'Registry Lead');
+  $('offRbiCnt').textContent = pl(rbiRows.length, 'RBI Filing');
+  $('offRegStage').style.display = (S.stream === 'rbi_reg') ? 'none' : 'block';
+  $('offRbiStage').style.display = (S.stream === 'registry') ? 'none' : 'block';
+
   const sts=['New','Assigned','Contacted','Parked'], cols=['var(--navy)','var(--gold)','var(--emerald)','var(--mute)'];
+  $('offFunnel').innerHTML = sts.map((st,i)=>{
+    const cnt = rows.filter(r=>(S.leadState[r.event_key]||'New')===st).length;
+    const rc = regRows.filter(r=>(S.leadState[r.event_key]||'New')===st).length;
+    const bc = rbiRows.filter(r=>(S.leadState[r.event_key]||'New')===st).length;
+    return `<div class="card pad" style="padding:14px 18px"><div class="sub">${st}</div><div class="mono" style="font-size:22px;font-weight:700;color:${cols[i]};margin-top:4px">${cnt}</div><div class="sub" style="margin-top:2px">${rc} Reg · ${bc} RBI</div></div>`;
+  }).join('');
 
-  $('offFunnel').innerHTML = sts.map((st,i)=>`<div class="card pad" style="padding:14px 18px"><div class="sub">${st}</div><div class="mono" style="font-size:22px;font-weight:700;color:${cols[i]};margin-top:4px">${rows.filter(r=>(S.leadState[r.event_key]||'New')===st).length}</div></div>`).join('');
+  const buildOffRows = (list, isRbi) => list.map(e=>{
+    const st=S.leadState[e.event_key]||'New';
+    const warm=(e.secondary_tags||[]).find(t=>/warm/i.test(t));
+    const bkLbl = isRbi
+      ? esc(e.ecb_lender_category || (e.investors||[]).map(i=>i.name).join(', ') || 'RBI Lender Category')
+      : esc((e.investors||[]).map(i=>i.name).join(', ') || 'Undisclosed');
+    return `<tr>
+      <td class="mono" style="white-space:nowrap">${df(e.event_date)}</td>
+      <td><div class="nm">${esc(e.company)} ${isNew72h(e)?'<span class="tag new">NEW</span>':''}</div><div class="sub">${ENTITIES[e.vayana_entity]}</div></td>
+      <td class="mono"><b>${inr(e.amount_inr_cr)}</b><div class="sub" style="font-family:Inter">${esc(e.stage || CAP_LABELS[e.capital_class])}</div></td>
+      <td>${bkLbl}${warm?`<div style="margin-top:4px"><span class="tag gold">${esc(warm)}</span></div>`:''}${isRbi && e.ecb_purpose ? `<div class="sub" style="margin-top:3px">${esc(e.ecb_purpose)}</div>` : ''}</td>
+      <td style="max-width:250px"><div style="display:flex;gap:4px;flex-wrap:wrap">${(e.vayana_pitch_fit||[]).map(p=>`<span class="tag fundraise">${esc(p)}</span>`).join('')}</div><div class="sub" style="margin-top:5px">${esc(e.suggested_action)}</div></td>
+      <td>${renderSources(e.evidence, 2)}</td>
+      <td><select class="sel" data-lead-st="${esc(e.event_key)}">${sts.map(x=>`<option ${st===x?'selected':''}>${x}</option>`).join('')}</select></td>
+    </tr>`;
+  }).join('');
 
-  $('offTable').innerHTML = rows.length ? `<table class="tbl">
-    <thead><tr><th>Date</th><th>Prospect</th><th>Capital</th><th>Backers / Lenders</th><th>Recommended Pitch</th><th>Source</th><th>Status</th></tr></thead>
-    <tbody>${rows.map(e=>{
-      const st=S.leadState[e.event_key]||'New';
-      const warm=(e.secondary_tags||[]).find(t=>/warm/i.test(t));
-      return `<tr>
-        <td class="mono" style="white-space:nowrap">${df(e.event_date)}</td>
-        <td><div class="nm">${esc(e.company)} ${isNew72h(e)?'<span class="tag new">NEW</span>':''}</div><div class="sub">${ENTITIES[e.vayana_entity]}</div></td>
-        <td class="mono"><b>${inr(e.amount_inr_cr)}</b><div class="sub">${CAP_LABELS[e.capital_class]}</div></td>
-        <td>${esc((e.investors||[]).map(i=>i.name).join(', '))}${warm?`<div style="margin-top:4px"><span class="tag gold">${esc(warm)}</span></div>`:''}</td>
-        <td style="max-width:250px"><div style="display:flex;gap:4px;flex-wrap:wrap">${(e.vayana_pitch_fit||[]).map(p=>`<span class="tag fundraise">${esc(p)}</span>`).join('')}</div><div class="sub" style="margin-top:5px">${esc(e.suggested_action)}</div></td>
-        <td>${renderSources(e.evidence, 2)}</td>
-        <td><select class="sel" data-lead-st="${esc(e.event_key)}">${sts.map(x=>`<option ${st===x?'selected':''}>${x}</option>`).join('')}</select></td>
-      </tr>`;
-    }).join('')}</tbody>
-  </table>` : `<div class="empty">No Offense leads in this filter. Try expanding the time window.</div>`;
+  $('offRegTable').innerHTML = regRows.length ? `<table class="tbl">
+    <thead><tr><th>Date</th><th>Prospect</th><th>Capital</th><th>Named Backers / Lenders</th><th>Recommended Pitch</th><th>Source</th><th>Status</th></tr></thead>
+    <tbody>${buildOffRows(regRows, false)}</tbody>
+  </table>` : `<div class="empty">No Market Registry leads in this window. Expand the time window or check Ops → Review Queue.</div>`;
+
+  $('offRbiTable').innerHTML = rbiRows.length ? `<table class="tbl">
+    <thead><tr><th>Date</th><th>NBFC / FI Borrower</th><th>Foreign Debt</th><th>RBI Lender Category &amp; Purpose</th><th>Recommended Pitch</th><th>Official Filing</th><th>Status</th></tr></thead>
+    <tbody>${buildOffRows(rbiRows, true)}</tbody>
+  </table>` : `<div class="empty">No RBI ECB or statutory NBFC filings in this window.</div>`;
 }
 
 // VIEW 3: DEFENSE (Every competitor move & standing profile has clickable source links!)
@@ -1725,6 +1857,27 @@ function renderDefense(){
     });
   });
   $('defTable').innerHTML = `<table class="tbl"><thead><tr><th>Peer</th><th>Threat</th><th>Standing Capital</th><th>Latest Logged Move &amp; Source</th><th>Battlecard Check</th></tr></thead><tbody>${body}</tbody></table>`;
+
+  // Part 2: Peer Regulatory, Exchange & RBI Filings
+  const defFiltered = getFiltered().filter(e=>e.primary_direction==='defense');
+  const defRegList = defFiltered.filter(e=>getStream(e)==='registry');
+  const defRbiList = defFiltered.filter(e=>getStream(e)==='rbi_reg');
+  $('defRegCnt').textContent = pl(defRegList.length, 'Registry Move');
+  $('defRbiCnt').textContent = pl(defRbiList.length, 'RBI / Exch Filing');
+  $('defRegStage').style.display = (S.stream === 'rbi_reg') ? 'none' : 'block';
+  $('defRbiStage').style.display = (S.stream === 'registry') ? 'none' : 'block';
+
+  $('defRbiTable').innerHTML = defRbiList.length ? `<table class="tbl">
+    <thead><tr><th>Date</th><th>Peer</th><th>Arena</th><th>Filing / Move</th><th>Takeaway &amp; Counter</th><th>Official Source</th></tr></thead>
+    <tbody>${defRbiList.map(e=>`<tr>
+      <td class="mono" style="white-space:nowrap">${df(e.event_date)}</td>
+      <td><div class="nm">${esc(e.company)}</div>${e.threat_level?`<span class="tag ${e.threat_level==='High'?'defense':'gold'}">${esc(e.threat_level)}</span>`:''}</td>
+      <td class="sub">${ENTITIES[e.vayana_entity]}</td>
+      <td class="mono"><b>${e.amount_inr_cr?inr(e.amount_inr_cr):esc(e.stage)}</b><div class="sub" style="font-family:Inter">${CAP_LABELS[e.capital_class]}</div></td>
+      <td style="max-width:340px"><div>${esc(e.brief_takeaway)}</div><div class="sub" style="margin-top:4px"><b>Action:</b> ${esc(e.suggested_action)}</div></td>
+      <td>${renderSources(e.evidence, 2)}</td>
+    </tr>`).join('')}</tbody>
+  </table>` : `<div class="empty">No peer NSE/BSE/RBI/IFSCA regulatory filings in this window.</div>`;
 }
 
 // VIEW 4: ECOSYSTEM & LEDGER (Full multi-source links + clickable scatter dots!)
@@ -1771,7 +1924,23 @@ function renderEcosystem(){
     ? `<b style="color:var(--ink)">${esc(selBk.name)} (${esc(selBk.role)}):</b> ${esc(selBk.thesis)} &nbsp;<a class="src-link" href="${esc(selBk.url)}" target="_blank" rel="noopener">Newsroom ↗</a>`
     : `Select any of Vayana’s 9 cap-table backers above to inspect their thesis, open their newsroom, and filter the ledger below.`;
 
-  let rows = F.filter(e=>S.ledDir==='all'||e.primary_direction===S.ledDir);
+  // Part 1: RBI, IFSCA & SEBI Policy & Regulatory Stream
+  const policyRows = F.filter(e=>getStream(e)==='rbi_reg' && (e.primary_direction==='ecosystem' || e.capital_class==='policy_rule'));
+  $('ecoRbiCnt').textContent = pl(policyRows.length, 'Filing');
+  $('ecoRbiStage').style.display = (S.stream === 'registry') ? 'none' : 'block';
+  $('ecoRbiTable').innerHTML = policyRows.length ? `<table class="tbl">
+    <thead><tr><th>Date</th><th>Circular / Mandate</th><th>Vayana Pillar</th><th>Impact &amp; Action</th><th>Official Source</th></tr></thead>
+    <tbody>${policyRows.map(e=>`<tr>
+      <td class="mono" style="white-space:nowrap">${df(e.event_date)}</td>
+      <td><div class="nm">${esc(e.company)}</div><div class="sub">${esc(e.stage || CAP_LABELS[e.capital_class])}</div></td>
+      <td class="sub">${ENTITIES[e.vayana_entity]}</td>
+      <td style="max-width:420px"><div>${esc(e.brief_takeaway)}</div><div class="sub" style="margin-top:4px"><b>Next:</b> ${esc(e.suggested_action)}</div></td>
+      <td>${renderSources(e.evidence, 2)}</td>
+    </tr>`).join('')}</tbody>
+  </table>` : `<div class="empty">No RBI, IFSCA, or SEBI policy circulars in this window.</div>`;
+
+  // Part 2: Verified Evidence Ledger (All Streams + Stream Filter)
+  let rows = F.filter(e=>(S.ledDir==='all'||e.primary_direction===S.ledDir)&&(S.ledStream==='all'||getStream(e)===S.ledStream));
   if(selBk) rows = all.filter(e=>(e.investors||[]).some(i=>selBk.regex.test(i.name)));
   if(S.ledSearch){
     const q=S.ledSearch.toLowerCase();
@@ -1779,7 +1948,7 @@ function renderEcosystem(){
   }
 
   $('ledgerTable').innerHTML = rows.length ? `<table class="tbl">
-    <thead><tr><th>Date</th><th>Company</th><th>Direction</th><th>Capital</th><th>Investors</th><th>Evidence</th><th>Sources</th></tr></thead>
+    <thead><tr><th>Date</th><th>Company</th><th>Stream</th><th>Direction</th><th>Capital</th><th>Investors</th><th>Evidence</th><th>Sources</th></tr></thead>
     <tbody>${rows.map(e=>{
       const open=S.ledOpen===e.event_key;
       const ev0=(e.evidence||[])[0]||{publisher:'Source',tier:'L1',url:''};
@@ -1787,12 +1956,13 @@ function renderEcosystem(){
       return `<tr class="click" data-open="${esc(e.event_key)}">
         <td class="mono" style="white-space:nowrap">${df(e.event_date)}</td>
         <td><div class="nm">${esc(e.company)}</div><div class="sub">${ENTITIES[e.vayana_entity]}</div></td>
+        <td>${streamBadge(e)}</td>
         <td><span class="tag ${e.primary_direction}">${e.primary_direction}</span></td>
         <td class="mono"><b>${inr(e.amount_inr_cr)}</b><div class="sub" style="font-family:Inter">${CAP_LABELS[e.capital_class]}</div></td>
-        <td style="max-width:190px" class="sub">${esc((e.investors||[]).map(i=>i.name).join(', ')||'—')}</td>
+        <td style="max-width:180px" class="sub">${esc((e.investors||[]).map(i=>i.name).join(', ')||'—')}</td>
         <td class="mono"><span class="bar-mini"><i style="width:${e.confidence}%;background:${e.confidence>=85?'var(--emerald)':'var(--gold)'}"></i></span>${e.confidence}</td>
         <td>${renderSources(e.evidence, 2)}</td>
-      </tr>${open?`<tr class="expand-row"><td colspan="7">
+      </tr>${open?`<tr class="expand-row"><td colspan="8">
         <div><b>Takeaway:</b> ${esc(e.brief_takeaway)} &nbsp;&middot;&nbsp; <b>Why:</b> ${esc(e.why_it_matters)}</div>
         <div style="margin-top:8px;display:flex;align-items:center;gap:8px;flex-wrap:wrap"><b>All Verified Sources:</b> ${renderSources(e.evidence, 10)}</div>
         <div class="score-grid mono">
@@ -1840,6 +2010,9 @@ function renderFundraise(){
     </tr>`).join('')}</tbody>
   </table>`;
 
+  $('funRegStage').style.display = (S.stream === 'rbi_reg') ? 'none' : 'block';
+  $('funRbiStage').style.display = (S.stream === 'registry') ? 'none' : 'block';
+
   $('funShortlist').innerHTML = invs.length ? `<table class="tbl">
     <thead><tr><th>Investor</th><th>Track</th><th>18M Activity (Click Deal for Source)</th><th>Fit Score</th><th>Status &amp; Conflict Check</th><th>Intro Path</th></tr></thead>
     <tbody>${invs.map(i=>{
@@ -1861,7 +2034,37 @@ function renderFundraise(){
         <td class="sub">${esc(i.bridge)}</td>
       </tr>`;
     }).join('')}</tbody>
-  </table>` : `<div class="empty">No investors match this track.</div>`;
+  </table>` : `<div class="empty">No named investors match this track yet. Run your Market Registry sources or expand the window.</div>`;
+
+  // Part 2: RBI ECB Foreign Debt Macro Benchmark (grouped by official RBI Lender Category)
+  const rbiDebt18 = getAll().filter(e=>e.event_date>=sh(548) && getStream(e)==='rbi_reg' && isDebt(e.capital_class));
+  const catMap = new Map();
+  rbiDebt18.forEach(e=>{
+    const cat = e.ecb_lender_category || (e.investors && e.investors[0] ? e.investors[0].name : 'RBI Foreign Lender Category');
+    if(!catMap.has(cat)) catMap.set(cat, { cat, deals:[], total:0 });
+    const g = catMap.get(cat);
+    g.deals.push(e);
+    g.total += Number(e.amount_inr_cr)||0;
+  });
+  const catRows = Array.from(catMap.values()).sort((a,b)=>b.total-a.total);
+
+  $('funRbiBench').innerHTML = catRows.length ? `<table class="tbl">
+    <thead><tr><th>RBI Lender Category</th><th>Deals (18M)</th><th>Total Volume</th><th>Avg Ticket</th><th>Recent NBFC / FI Borrowers (Click for RBI Filing)</th></tr></thead>
+    <tbody>${catRows.map(g=>{
+      const avg = g.deals.length ? g.total / g.deals.length : 0;
+      const bLinks = g.deals.slice(0,5).map(d=>{
+        const u = primaryUrl(d);
+        return u ? `<a class="deal-link" href="${esc(u)}" target="_blank" rel="noopener">${esc(d.company)} ↗</a>` : esc(d.company);
+      }).join(' · ');
+      return `<tr>
+        <td><div class="nm">${esc(g.cat)}</div><div class="sub">RBI ECB Category</div></td>
+        <td class="mono">${pl(g.deals.length,'filing')}</td>
+        <td class="mono"><b>${inrS(g.total)}</b></td>
+        <td class="mono">${avg?inrS(avg):'—'}</td>
+        <td class="sub" style="max-width:340px;line-height:1.6">${bLinks}${g.deals.length>5?` <span class="mono">+${g.deals.length-5} more</span>`:''}</td>
+      </tr>`;
+    }).join('')}</tbody>
+  </table>` : `<div class="empty">No RBI Monthly ECB foreign debt filings logged in the last 18 months.</div>`;
 }
 
 // WEEKLY BRIEF (Includes direct source URLs on every single bullet!)
@@ -2009,6 +2212,9 @@ function normalizeEvent(raw, idx){
     first_seen_at: r.first_seen_at || (d + 'T00:00:00Z'),
     company: r.company || 'Unnamed Entity',
     primary_direction: ['offense','defense','ecosystem'].includes(r.primary_direction) ? r.primary_direction : 'ecosystem',
+    source_stream: (r.source_stream === 'rbi_reg' || r.source_stream === 'registry') ? r.source_stream : null,
+    ecb_lender_category: r.ecb_lender_category || null,
+    ecb_purpose: r.ecb_purpose || null,
     vayana_entity: ENTITIES[r.vayana_entity] ? r.vayana_entity : 'Core_SCF_NBFC',
     capital_class: CAP_LABELS[r.capital_class] ? r.capital_class : 'equity',
     stage: r.stage || '',
@@ -2093,7 +2299,7 @@ async function syncFeed(){
     S.lastSyncAt = new Date().toISOString();
     S.lastLatencyMs = Math.round(performance.now() - t0);
     if(data.as_of) AS_OF = data.as_of;
-    // Hydrate multiplayer team states from n8n Data Table vmi_decision_states
+    // Hydrate multiplayer team states from n8n Data Table fci_team_decisions
     data.events.forEach(ev => {
       if(ev.decision_state) S.decState[ev.event_key] = ev.decision_state;
       if(ev.lead_status) S.leadState[ev.event_key] = ev.lead_status;
@@ -2117,6 +2323,9 @@ document.addEventListener('click',async e=>{
   if(dot){ window.open(dot.dataset.openUrl, '_blank', 'noopener'); return; }
 
   const wb=t.closest('[data-win]'); if(wb){ S.win=+wb.dataset.win; draw(); return; }
+  const stBtn=t.closest('[data-st]'); if(stBtn){ S.stream=stBtn.dataset.st; draw(); return; }
+  const dstBtn=t.closest('[data-dst]'); if(dstBtn){ S.decStream=dstBtn.dataset.dst; document.querySelectorAll('#decStreamSeg button').forEach(b=>b.classList.toggle('on',b.dataset.dst===S.decStream)); renderDecisions(); return; }
+  const lstBtn=t.closest('[data-lst]'); if(lstBtn){ S.ledStream=lstBtn.dataset.lst; document.querySelectorAll('#ledStreamSeg button').forEach(b=>b.classList.toggle('on',b.dataset.lst===S.ledStream)); renderEcosystem(); return; }
   const jmp=t.closest('[data-jump]'); if(jmp){ location.hash=jmp.dataset.jump; setView(jmp.dataset.jump); return; }
   const cell=t.closest('[data-cell-ent]');
   if(cell){
@@ -2127,6 +2336,7 @@ document.addEventListener('click',async e=>{
   const clr=t.closest('[data-clear]');
   if(clr){
     if(clr.dataset.clear==='cell') S.cellFilter=null;
+    if(clr.dataset.clear==='stream') S.stream='all';
     if(clr.dataset.clear==='unread') S.unreadOnly=false;
     if(clr.dataset.clear==='backer') S.backerFilter=null;
     draw(); return;
@@ -2158,10 +2368,10 @@ document.addEventListener('click',async e=>{
 
   if(t.id==='btnCsv'){
     const rows=getFiltered(), q=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"';
-    const hdr=['event_date','company','primary_direction','vayana_entity','capital_class','stage','amount_inr_cr','investors','confidence','owner','source_publisher','source_url'];
+    const hdr=['event_date','company','source_stream','primary_direction','vayana_entity','capital_class','stage','amount_inr_cr','investors','confidence','owner','source_publisher','source_url'];
     const csv=[hdr.join(',')].concat(rows.map(e=>{
       const ev0=(e.evidence||[])[0]||{publisher:'',url:''};
-      return [e.event_date,e.company,e.primary_direction,e.vayana_entity,e.capital_class,e.stage,e.amount_inr_cr,(e.investors||[]).map(i=>i.name).join('; '),e.confidence,e.owner,ev0.publisher,ev0.url].map(q).join(',');
+      return [e.event_date,e.company,getStream(e),e.primary_direction,e.vayana_entity,e.capital_class,e.stage,e.amount_inr_cr,(e.investors||[]).map(i=>i.name).join('; '),e.confidence,e.owner,ev0.publisher,ev0.url].map(q).join(',');
     })).join('\n');
     const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'})); a.download='vayana_capital_ledger.csv'; a.click(); return;
   }
@@ -2247,7 +2457,7 @@ document.addEventListener('click',async e=>{
     if(!co||!note){ $('tipMsg').style.color='var(--maroon)'; $('tipMsg').textContent='Company and takeaway required.'; return; }
     const payload = {
       company:co, brief_takeaway:note, source_url:tipUrl,
-      primary_direction:$('tipDir').value, vayana_entity:$('tipEnt').value,
+      primary_direction:$('tipDir').value, source_stream:$('tipStream').value, vayana_entity:$('tipEnt').value,
       capital_class:$('tipCap').value, amount_inr_cr:$('tipAmt').value?+$('tipAmt').value:null,
       investors:$('tipInv').value, submitted_by:'vayana_team'
     };
@@ -2267,7 +2477,7 @@ document.addEventListener('click',async e=>{
     if(tipUrl){ try{ pub=new URL(tipUrl).hostname.replace(/^www\./,''); }catch(x){} }
     S.localQueue.unshift({
       event_key:'tip_'+Date.now(), event_date:AS_OF, first_seen_at:AS_OF+'T12:00:00Z',
-      company:co, primary_direction:payload.primary_direction, vayana_entity:payload.vayana_entity,
+      company:co, primary_direction:payload.primary_direction, source_stream:payload.source_stream, vayana_entity:payload.vayana_entity,
       capital_class:payload.capital_class, stage:'Internal Tip', amount_inr_cr:payload.amount_inr_cr,
       status:'announced', review_status:'pending', confidence:tipUrl?80:74, threat_level:payload.primary_direction==='defense'?'Medium':null,
       investors:invs, vayana_pitch_fit:payload.primary_direction==='offense'?['Anchor SCF Flow','Rubix EWS']:[], secondary_tags:['Internal Tip'],
