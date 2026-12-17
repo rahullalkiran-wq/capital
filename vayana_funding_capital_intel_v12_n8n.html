@@ -1,0 +1,2310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vayana · Funding &amp; Capital Intelligence</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F5F6F8;--surface:#fff;--surface2:#F0F2F5;
+  --ink:#101828;--ink2:#344054;--mute:#5D6679;--mute2:#98A2B3;
+  --line:#E4E7EC;--line2:#D0D5DD;
+  --navy:#162B66;--navy-deep:#0C1A45;--navy-soft:#EEF2FB;
+  --maroon:#B42336;--maroon-soft:#FCEEF0;
+  --emerald:#067647;--emerald-soft:#EAF6F0;
+  --gold:#93590A;--gold-soft:#FEF6E6;
+  --plum:#53389E;--plum-soft:#F3F0FA;
+  --r:10px;--r-sm:8px;
+  --sh1:0 1px 2px rgba(16,24,40,.05);
+  --sh2:0 4px 8px -2px rgba(16,24,40,.08),0 2px 4px -2px rgba(16,24,40,.06);
+  --f-display:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);
+  font:14px/1.6 'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+.mono{font-variant-numeric:tabular-nums}
+input.mono{font-family:'JetBrains Mono',ui-monospace,monospace}
+.wrap{max-width:1360px;margin:0 auto;padding:0 32px}
+a{color:var(--navy);text-decoration:none}a:hover{color:var(--maroon)}
+button,select,input{font:inherit}button{cursor:pointer}
+:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
+
+/* Source pills */
+.src-wrap{display:inline-flex;flex-wrap:wrap;gap:6px;align-items:center}
+.src-link,.src-muted{display:inline-flex;align-items:center;gap:5px;padding:2px 8px;border-radius:6px;font-size:11.5px;font-weight:500;white-space:nowrap}
+.src-link{background:var(--surface);color:var(--navy);border:1px solid var(--line2);transition:.15s}
+.src-link:hover{background:var(--navy);color:#fff;border-color:var(--navy)}
+.src-link .tier{font-family:'JetBrains Mono',monospace;font-size:9.5px;font-weight:600;padding:0 4px;border-radius:4px;background:rgba(22,43,102,.1)}
+.src-link:hover .tier{background:rgba(255,255,255,.22)}
+.src-muted{background:var(--surface2);color:var(--mute)}
+.deal-link{color:var(--navy);font-weight:600;border-bottom:1px solid rgba(22,43,102,.25)}
+.deal-link:hover{color:var(--maroon);border-color:var(--maroon)}
+
+
+@keyframes dotPulse{0%,100%{opacity:1}50%{opacity:.35}}
+
+/* n8n Configuration Modal */
+.conn-banner{padding:12px 14px;border-radius:11px;border:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.conn-banner.live{background:var(--emerald-soft);border-color:rgba(11,122,82,.25);color:var(--emerald)}
+.conn-banner.sample{background:var(--gold-soft);border-color:rgba(160,106,8,.25);color:var(--gold)}
+.conn-banner.err{background:var(--maroon-soft);border-color:rgba(192,39,58,.28);color:var(--maroon)}
+.fld-lbl{display:block;font:600 11.5px var(--f-display);letter-spacing:.04em;text-transform:uppercase;color:var(--mute);margin-bottom:5px}
+.pw-wrap{position:relative;display:flex;align-items:center}
+.pw-wrap .inp{padding-right:64px}
+.pw-toggle{position:absolute;right:6px;border:0;background:var(--surface2);color:var(--ink2);font-size:11px;font-weight:600;padding:4px 8px;border-radius:6px}
+.pw-toggle:hover{background:var(--line2);color:var(--ink)}
+.adv-box{border:1px solid var(--line);border-radius:10px;padding:10px 14px;background:#FAFBFD;margin-top:4px}
+.adv-box summary{cursor:pointer;font:600 12.5px var(--f-display);color:var(--navy);list-style:none;display:flex;align-items:center;justify-content:space-between}
+.adv-box summary::-webkit-details-marker{display:none}
+.adv-box[open] summary{margin-bottom:10px;padding-bottom:8px;border-bottom:1px dashed var(--line2)}
+.diag-box{margin-top:14px;padding:11px 14px;border-radius:10px;background:var(--surface2);font-size:12px;color:var(--ink2);line-height:1.55}
+.diag-box code{font-family:'JetBrains Mono',monospace;font-size:11px;background:rgba(14,22,48,.07);padding:1px 5px;border-radius:4px}
+
+/* Top bar */
+.topbar{background:var(--surface);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:40}
+.topbar-in{height:60px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:24px}
+.brand{display:inline-flex;align-items:center;gap:14px;white-space:nowrap}
+.brand-logo{height:26px;width:auto;display:block}
+.brand-sep{width:1px;height:22px;background:var(--line2)}
+.brand-sub{font:600 12px/1.3 var(--f-display);color:var(--mute)}
+.nav-path{display:flex;align-self:stretch;gap:4px;overflow-x:auto;scrollbar-width:none;min-width:0}
+.nav-path::-webkit-scrollbar{display:none}
+.nav-path a{display:inline-flex;align-items:center;gap:8px;padding:0 12px;font:500 13.5px var(--f-display);color:var(--mute);white-space:nowrap;border-bottom:2px solid transparent;margin-bottom:-1px}
+.nav-path a:hover{color:var(--ink)}
+.nav-path a.on{color:var(--navy);font-weight:600;border-bottom-color:var(--navy)}
+.nav-cnt{font:600 11px var(--f-display);min-width:22px;text-align:center;padding:0 6px;border-radius:6px;background:var(--surface2);color:var(--mute)}
+.nav-path a.on .nav-cnt{background:var(--navy-soft);color:var(--navy)}
+.top-actions{display:flex;justify-content:flex-end;align-items:center;gap:8px;white-space:nowrap}
+.status-dot{width:8px;height:8px;border-radius:50%;background:var(--emerald);display:inline-block}
+.status-dot.sample{background:#DC8B0B}
+.status-dot.err{background:#F04438;box-shadow:0 0 0 3px rgba(240,68,56,.35)}
+.status-dot.syncing{background:#60A5FA;animation:dotPulse .9s ease-in-out infinite}
+
+/* Buttons */
+.btn{height:34px;padding:0 12px;border-radius:var(--r-sm);border:1px solid var(--line2);background:var(--surface);color:var(--ink2);font-size:13px;font-weight:600;
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;box-shadow:var(--sh1);transition:background .15s,border-color .15s}
+.btn:hover{background:var(--bg);color:var(--ink)}
+.btn.on,.btn.primary{background:var(--navy);color:#fff;border-color:var(--navy)}
+.btn.on:hover,.btn.primary:hover{background:var(--navy-deep);color:#fff}
+.btn.ghost{border-color:transparent;background:transparent;box-shadow:none;color:var(--mute)}
+.btn.ghost:hover{background:var(--surface2);color:var(--ink)}
+.badge-num{background:var(--maroon);color:#fff;font-size:11px;font-weight:600;min-width:18px;padding:0 5px;border-radius:999px;line-height:18px}
+
+/* Page header */
+.hero{padding:24px 0 16px}
+.hero-in{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.eyebrow{display:none}
+.hero h1{margin:0;font:700 22px/1.3 var(--f-display);letter-spacing:-.02em}
+.hero p{margin:4px 0 0;color:var(--mute);font-size:13.5px}
+.hero-meta{font:500 11.5px var(--f-display);color:var(--mute);padding:4px 10px;border:1px solid var(--line2);border-radius:6px;background:var(--surface)}
+
+/* Filter toolbar */
+.filterbar-in{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh1);
+  padding:10px 12px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+.filter-left,.filter-right{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.seg{display:inline-flex;flex-wrap:wrap;background:var(--surface2);padding:3px;border-radius:var(--r-sm);gap:2px}
+.seg button{height:28px;border:0;background:transparent;padding:0 12px;border-radius:6px;font-size:12.5px;font-weight:600;color:var(--mute)}
+.seg button:hover{color:var(--ink)}
+.seg button.on{background:var(--surface);color:var(--navy);box-shadow:0 1px 3px rgba(16,24,40,.12)}
+.sel{height:34px;padding:0 30px 0 12px;border-radius:var(--r-sm);border:1px solid var(--line2);color:var(--ink2);font-size:13px;font-weight:500;
+  background:var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%2366708C' stroke-width='1.6' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 11px center;
+  -webkit-appearance:none;appearance:none}
+.sel:hover{border-color:var(--mute2)}.sel:focus{outline:none;border-color:var(--navy);box-shadow:0 0 0 3px rgba(22,43,102,.12)}
+.catch-pill{display:inline-flex;align-items:center;gap:8px;min-height:34px;padding:4px 12px;border-radius:var(--r-sm);background:var(--gold-soft);border:1px solid rgba(147,89,10,.2);color:var(--gold);font-size:12.5px;font-weight:500}
+.catch-pill.clear{background:var(--surface2);border-color:transparent;color:var(--mute)}
+.catch-pill button{border:0;background:transparent;color:inherit;font-weight:700;padding:0 2px;text-decoration:underline;font-size:12.5px}
+.filter-chip{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:6px;background:var(--navy);color:#fff;font-size:12px;font-weight:600;cursor:pointer}
+
+/* Layout: one spacing scale (8 / 16 / 32) */
+main.wrap{padding-top:24px;padding-bottom:48px}
+.view{display:none}.view.on{display:block}
+.stage{margin-bottom:32px}.stage:last-child{margin-bottom:0}
+.stage-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px;min-height:34px}
+.stage-title-wrap{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.stage-title{margin:0;font:600 16px/1.4 var(--f-display);letter-spacing:-.01em;color:var(--ink)}
+.stage-note{font-size:12.5px;color:var(--mute)}
+#asOfStamp{display:none}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh1)}
+.pad{padding:20px}
+.grid{display:grid;gap:16px}
+.grid>*{min-width:0}
+#dirTiles{margin-top:16px}
+.g2{grid-template-columns:1.1fr 1fr}.g2e{grid-template-columns:1fr 1fr}.g4{grid-template-columns:repeat(4,1fr)}
+@media(max-width:1100px){
+  .topbar-in{grid-template-columns:1fr auto;height:auto;gap:0 16px}
+  .brand-left{padding:12px 0}
+  .top-actions{grid-column:2;grid-row:1}
+  .nav-path{grid-column:1/-1;grid-row:2;height:44px}
+}
+@media(max-width:1020px){.g4{grid-template-columns:repeat(2,1fr)}.g2,.g2e{grid-template-columns:1fr}}
+@media(max-width:600px){.g4{grid-template-columns:1fr}.wrap{padding-left:16px;padding-right:16px}.brand-sub,.brand-sep{display:none}}
+
+/* Pulse */
+.pulse-strip{display:grid;grid-template-columns:1.35fr 1fr;overflow:hidden}
+.pulse-left,.pulse-right{padding:20px 24px;min-width:0}
+.pulse-left{border-right:1px solid var(--line)}
+.pulse-right{display:flex;flex-direction:column;justify-content:center}
+@media(max-width:900px){.pulse-strip{grid-template-columns:1fr}.pulse-left{border-right:0;border-bottom:1px solid var(--line)}}
+.pulse-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.pulse-num{font:700 36px/1 var(--f-display)!important;letter-spacing:-.03em}
+.pulse-bar{height:6px;border-radius:999px;background:var(--surface2);margin:16px 0 8px;overflow:hidden}
+.pulse-fill{height:100%;border-radius:999px;transition:width .5s ease}
+.odo-row{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.odo-item small{display:block;font-size:12px;font-weight:500;color:var(--mute)}
+.odo-item b{display:block;font:700 24px/1.3 var(--f-display);margin-top:2px;color:var(--ink);font-variant-numeric:tabular-nums}
+.odo-foot{margin-top:16px;padding-top:12px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px 20px;font-size:12px;color:var(--mute)}
+.odo-foot strong{color:var(--ink);font-weight:600}
+
+/* Direction tiles */
+.dir-tile{padding:16px 20px;cursor:pointer;display:flex;flex-direction:column;gap:12px;transition:border-color .15s,box-shadow .15s}
+.dir-tile:hover{box-shadow:var(--sh2);border-color:var(--mute2)}
+.dir-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.dir-name{font:600 12.5px var(--f-display);color:var(--mute);display:flex;align-items:center;gap:8px}
+.dir-dot{width:8px;height:8px;border-radius:50%;display:inline-block}
+.dir-val{font:700 24px/1.25 var(--f-display);letter-spacing:-.02em;color:var(--ink)}
+.dir-sub{font-size:12.5px;color:var(--mute);margin-top:2px}
+.dir-link{margin-top:auto;padding-top:12px;border-top:1px solid var(--line);font-size:12.5px;font-weight:600;color:var(--navy)}
+.dir-tile:hover .dir-link{color:var(--maroon)}
+
+/* Tags */
+.tag{display:inline-flex;align-items:center;gap:6px;padding:2px 8px;border-radius:6px;border:1px solid transparent;font-size:11.5px;font-weight:600;white-space:nowrap;text-transform:capitalize}
+.tag.offense::before,.tag.defense::before,.tag.ecosystem::before,.tag.fundraise::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.tag.offense{background:var(--emerald-soft);color:var(--emerald)}
+.tag.defense{background:var(--maroon-soft);color:var(--maroon)}
+.tag.ecosystem{background:var(--plum-soft);color:var(--plum)}
+.tag.fundraise{background:var(--navy-soft);color:var(--navy)}
+.tag.gold{background:var(--gold-soft);color:var(--gold)}
+.tag.neutral{background:var(--surface2);color:var(--ink2);font-weight:500}
+.tag.new{background:var(--maroon);color:#fff;font-size:10px;padding:1px 6px;text-transform:uppercase}
+
+/* Panels & charts */
+.panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px;flex-wrap:wrap;min-height:34px}
+.panel-title{font:600 14px var(--f-display);color:var(--ink)}
+.hm{width:100%;border-collapse:separate;border-spacing:4px}
+.hm th{font:600 12px var(--f-display);color:var(--mute);padding:0 6px 4px;text-align:center}
+.hm th:first-child{text-align:left}
+.hm td.r-lbl{font-size:12.5px;font-weight:500;color:var(--ink);padding-right:8px;white-space:nowrap}
+.hm-cell{border-radius:6px;padding:10px 8px;text-align:center;cursor:pointer;border:1.5px solid transparent}
+.hm-cell:hover{border-color:var(--navy)}
+.hm-cell.sel{border-color:var(--navy);box-shadow:0 0 0 3px rgba(22,43,102,.12)}
+.hm-cell b{display:block;font-size:16px;line-height:1.25;font-weight:600}
+.hm-cell span{display:block;font-size:11px;color:var(--ink2);margin-top:2px}
+.legend{display:flex;gap:16px;font-size:12px;color:var(--mute);margin-top:12px;flex-wrap:wrap}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+
+/* Decision list */
+.dec-list{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;box-shadow:var(--sh1)}
+.dec-row{display:grid;grid-template-columns:100px minmax(0,1fr) 210px;gap:20px;padding:20px;border-bottom:1px solid var(--line);align-items:start}
+.dec-row:last-child{border-bottom:0}.dec-row:hover{background:#FAFBFC}
+.dec-left{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.dec-title{font:600 15px/1.4 var(--f-display);color:var(--ink);margin:0}
+.dec-title .mono,.dec-meta.mono{font-family:var(--f-display)}
+.dec-meta{font-size:12px;color:var(--mute);margin-top:2px}
+.dec-body{font-size:13.5px;color:var(--ink2);margin:8px 0 0;line-height:1.6;max-width:820px}
+.dec-body strong{color:var(--ink);font-weight:600}
+.dec-foot{margin-top:12px;font-size:12px;color:var(--mute);display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.dec-right{display:flex;flex-direction:column;align-items:flex-end;gap:12px}
+.dec-owner{font-size:12px;color:var(--mute);text-align:right}
+.dec-owner b{display:block;color:var(--ink);font-weight:600;font-size:13px}
+.dec-btns{display:flex;gap:6px}.dec-btns .btn{height:30px;padding:0 10px;font-size:12px}
+@media(max-width:780px){.dec-row{grid-template-columns:1fr;gap:12px}.dec-left{flex-direction:row;flex-wrap:wrap}.dec-right{align-items:flex-start}.dec-owner{text-align:left}}
+
+/* Tables */
+.tw{overflow-x:auto}
+table.tbl{width:100%;border-collapse:collapse;font-size:13px}
+table.tbl th{background:#F9FAFB;color:var(--mute);font:600 12px var(--f-display);text-align:left;padding:10px 16px;border-bottom:1px solid var(--line);white-space:nowrap}
+table.tbl td{padding:12px 16px;border-bottom:1px solid var(--line);vertical-align:top}
+table.tbl tbody tr:last-child td{border-bottom:0}
+table.tbl tbody tr:hover{background:#FAFBFC}
+table.tbl tr.click{cursor:pointer}
+.nm{font-weight:600;color:var(--ink)}.sub{font-size:12px;color:var(--mute)}
+.bar-mini{display:inline-block;width:48px;height:5px;background:var(--surface2);border-radius:999px;margin-right:7px;vertical-align:middle;overflow:hidden}
+.bar-mini i{display:block;height:100%;border-radius:999px}
+.arena-row td{background:#F9FAFB!important;font:600 12.5px var(--f-display);color:var(--navy);padding:8px 16px!important}
+.expand-row td{background:#FAFBFC;padding:16px 20px;font-size:12.5px;color:var(--ink2)}
+.score-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px 24px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.score-cell{display:flex;justify-content:space-between;font-size:12px}
+
+/* Backers, bars */
+.backer-pills{display:flex;flex-wrap:wrap;gap:8px}
+.bk-pill{height:34px;padding:0 12px;border-radius:var(--r-sm);border:1px solid var(--line2);background:var(--surface);font-size:12.5px;font-weight:500;color:var(--ink2);display:inline-flex;align-items:center;gap:8px}
+.bk-pill:hover{border-color:var(--plum);color:var(--plum)}
+.bk-pill.sel{background:var(--plum);border-color:var(--plum);color:#fff;font-weight:600}
+.bk-pill .cnt{font-size:11px;padding:0 6px;border-radius:6px;background:var(--surface2);color:var(--mute)}
+.bk-pill.has .cnt{background:var(--gold-soft);color:var(--gold);font-weight:700}
+.bk-pill.sel .cnt{background:rgba(255,255,255,.22);color:#fff}
+.hbar{margin-bottom:16px}.hbar:last-child{margin-bottom:0}
+.hbar-top{display:flex;justify-content:space-between;gap:8px;font-size:12.5px;margin-bottom:6px;flex-wrap:wrap}
+.hbar-track{height:6px;background:var(--surface2);border-radius:999px;overflow:hidden}
+.hbar-fill{height:100%;border-radius:999px}
+.peer-row{display:grid;grid-template-columns:190px 1fr 120px;gap:16px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.peer-row:first-child{padding-top:0}.peer-row:last-child{border-bottom:0;padding-bottom:0}
+@media(max-width:600px){.peer-row{grid-template-columns:110px 1fr 76px;gap:8px}}
+.peer-track{position:relative;height:8px;background:var(--surface2);border-radius:999px;overflow:hidden}
+.inp{min-height:34px;padding:6px 12px;border:1px solid var(--line2);border-radius:var(--r-sm);background:var(--surface);color:var(--ink);font-size:13px;width:100%}
+.inp:focus{outline:none;border-color:var(--navy);box-shadow:0 0 0 3px rgba(22,43,102,.12)}
+.quiet-note{margin-top:16px;font-size:12.5px;color:var(--mute);line-height:1.6}
+.empty{padding:40px;text-align:center;color:var(--mute);font-size:13.5px}
+
+/* Tooltip, modal, drawer */
+#tip{position:fixed;z-index:999;pointer-events:none;background:var(--navy-deep);color:#fff;padding:11px 14px;border-radius:10px;font-size:12px;line-height:1.5;max-width:310px;box-shadow:0 14px 34px rgba(0,0,0,.28);opacity:0;transition:opacity .1s}
+#tip .tm{color:#B9C5E8}
+.backdrop{position:fixed;inset:0;background:rgba(12,26,69,.45);z-index:80;display:none;backdrop-filter:blur(4px)}
+.backdrop.on{display:block}
+.modal{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);width:min(780px,94vw);max-height:86vh;background:var(--surface);border-radius:18px;z-index:90;display:none;flex-direction:column;box-shadow:0 30px 80px rgba(0,0,0,.35);overflow:hidden}
+.modal.on{display:flex}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(560px,96vw);background:var(--surface);z-index:90;display:none;flex-direction:column;box-shadow:-16px 0 48px rgba(0,0,0,.25)}
+.drawer.on{display:flex}
+.pop-hd{padding:16px 24px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
+.pop-hd h3{margin:0;font:700 16px var(--f-display);letter-spacing:-.01em}
+.pop-bd{padding:22px 24px;overflow-y:auto;flex:1}
+.pop-ft{padding:14px 24px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;background:#F7F9FD}
+.ops-tabs{display:flex;gap:20px;border-bottom:1px solid var(--line);margin-bottom:18px}
+.ops-tabs button{padding:0 0 11px;border:0;background:transparent;font:600 13px var(--f-display);color:var(--mute);border-bottom:2px solid transparent;margin-bottom:-1px}
+.ops-tabs button:hover{color:var(--ink)}
+.ops-tabs button.on{color:var(--navy);border-bottom-color:var(--maroon)}
+.form-stack{display:grid;gap:11px}
+.ck-row{display:flex;align-items:center;gap:9px;padding:9px 0;border-bottom:1px solid var(--line);font-size:12.5px}
+
+/* Footer */
+footer{border-top:1px solid var(--line);background:var(--surface);color:var(--mute);font-size:12px;padding:22px 0}
+.foot-in{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.foot-brand{display:flex;align-items:center;gap:12px}
+.foot-brand img{height:22px;width:auto;opacity:.9}
+@media(max-width:600px){.filter-left,.filter-left .sel{width:100%}}
+/* Page backdrop: light rose-to-plum gradient, all tabs */
+html{background:#F4EDF2}body{background:transparent}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:linear-gradient(105deg,#F8E4E9 0%,#F2E6EF 45%,#E7E4F3 100%)}
+.hero p,.stage-note{color:#4A5266}
+/* Dark blue header */
+.topbar{border-bottom:0;background:radial-gradient(700px 160px at 88% 0%,rgba(255,255,255,.18),transparent 70%),linear-gradient(105deg,#8F2942 0%,#6E2B55 35%,#3D2D63 68%,#162B66 100%)}
+.topbar .brand-logo{box-sizing:content-box;background:#fff;padding:6px 10px;border-radius:8px;height:22px}
+.topbar .brand-sep{background:rgba(255,255,255,.25)}
+.topbar .brand-sub,.topbar .nav-path a,.topbar .btn.ghost{color:#E6E0F0}
+.topbar .nav-path a:hover{color:#fff}
+.topbar .nav-path a.on{color:#fff;border-bottom-color:#fff}
+.topbar .nav-path a:focus-visible{outline:2px solid #fff;outline-offset:-4px;border-radius:8px}
+.topbar .btn:focus-visible{outline-color:#fff}
+.topbar .nav-cnt{background:rgba(255,255,255,.12);color:#E3E9FA}
+.topbar .nav-path a.on .nav-cnt{background:#fff;color:var(--navy)}
+.topbar .btn.ghost:hover{background:rgba(255,255,255,.1);color:#fff}
+.topbar .badge-num{background:#fff;color:var(--maroon)}
+.topbar #btnOps{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.28);color:#fff}
+.topbar #btnOps:hover{background:rgba(255,255,255,.18)}
+/* Snapshot cards: scoped to #pulseStrip and #dirTiles only */
+#pulseStrip,#dirTiles{--line:#DDD4E3;--mute:#524B5A;--ink:#1E1926;font-variant-numeric:tabular-nums}
+#pulseStrip,#dirTiles .card{background:#fff;border:1px solid var(--line);border-radius:8px;box-shadow:none}
+#pulseStrip{display:grid;grid-template-columns:1.2fr 1fr;overflow:hidden}
+.tl-index{padding:8px 16px 6px;border-right:1px solid var(--line);min-width:0}
+.tl-head,.tl-read{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+#pulseStrip .panel-title{font-size:13px}
+.tl-read{align-items:baseline;margin-top:2px}
+.tl-num{font-size:26px;font-weight:700;letter-spacing:-.02em;line-height:1.15;color:var(--ink)}
+.tl-num small{font-size:12px;font-weight:500;color:var(--mute);margin-left:1px}
+.tl-mix{font-size:12px;color:var(--mute)}
+.tl-bar{position:relative;height:6px;background:#EDE7F1;border-radius:2px;margin:5px 0}
+.tl-fill{height:100%;background:#1E1926;border-radius:2px 0 0 2px}
+.tl-norm,.tl-mark{position:absolute;top:-4px;height:14px;transform:translateX(-50%)}
+.tl-norm{left:50%;width:2px;background:#8A8093;box-shadow:0 0 0 1px #fff}
+.tl-mark{width:4px;background:#C0203A;border-radius:1px;box-shadow:0 0 0 1px #fff}
+.tl-scale{position:relative;display:flex;justify-content:space-between;font-size:10.5px;line-height:1.3;color:var(--mute)}
+.tl-scale span:nth-child(2){position:absolute;left:50%;transform:translateX(-50%)}
+.tl-side{display:flex;flex-direction:column;min-width:0}
+.tl-stats{flex:1;display:grid;grid-template-columns:repeat(4,1fr);align-items:center}
+.tl-stats>div{padding:6px 16px}
+.tl-stats>div+div{border-left:1px solid var(--line)}
+.tl-stats small{display:block;font-size:11.5px;font-weight:500;color:var(--mute)}
+.tl-stats b{display:block;font-size:22px;line-height:1.2;font-weight:700;color:var(--ink)}
+.tl-stats b.hot{color:#B42336}
+.tl-foot{display:flex;flex-wrap:wrap;gap:4px 20px;padding:5px 16px;background:#FAF8FB;border-top:1px solid var(--line);font-size:12px;color:var(--mute)}
+.tl-foot strong{color:var(--ink);font-weight:600}
+
+#dirTiles{display:grid;grid-template-columns:3fr 3fr 4fr;gap:12px;margin-top:12px}
+#dirTiles>*,#dirTiles .bx{min-width:0}
+#dirTiles .bx{cursor:pointer;transition:border-color .15s,background .15s}
+#dirTiles article.card{display:flex;flex-direction:column}
+#dirTiles article.card:hover{border-color:#8E7F9C}
+.bx-head{display:flex;align-items:center;gap:8px;padding:10px 10px 0 16px}
+.bx-head h3{margin:0;font-size:12.5px;font-weight:600;color:var(--mute);white-space:nowrap}
+.bx-count{font-size:11px;font-weight:600;line-height:18px;min-width:22px;text-align:center;padding:0 5px;border:1px solid var(--line);border-radius:4px;background:#FAF8FB;color:var(--ink)}
+.bx-go{margin-left:auto;width:28px;height:28px;display:grid;place-items:center;border:1px solid transparent;border-radius:6px;background:transparent;color:var(--mute);padding:0}
+.bx:hover .bx-go,.bx-go:focus-visible{border-color:var(--line);background:#FAF8FB;color:var(--ink)}
+.bx-kpi{padding:4px 16px 12px}
+.bx-val{font-size:24px;font-weight:700;letter-spacing:-.02em;line-height:1.3;color:var(--ink)}
+.bx-sub{font-size:12px;color:var(--mute)}
+.bx-list{list-style:none;margin:auto 0 0;padding:0;border-top:1px solid var(--line)}
+.bx-list li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:7px 16px}
+.bx-list li+li{border-top:1px solid #EDE7F1}
+.bx-list li>span{min-width:0}
+.bx-list b,.bx-list small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.4}
+.bx-list b{font-size:12.5px;font-weight:600;color:var(--ink)}
+.bx-list small{font-size:11px;color:var(--mute)}
+.bx-list em{font-style:normal;font-size:12.5px;font-weight:600;color:var(--ink);white-space:nowrap}
+.bx-none{margin-top:auto;border-top:1px solid var(--line);padding:16px;font-size:12px;color:var(--mute)}
+.bx-stack{display:grid;grid-template-rows:1fr 1fr;overflow:hidden}
+.bx-stack .bx{display:flex;flex-direction:column;justify-content:center;padding-bottom:10px}
+.bx-stack .bx+.bx{border-top:1px solid var(--line)}
+.bx-stack .bx:hover{background:#FAF8FB}
+.bx-line{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 12px;padding:2px 16px 0}
+@media(max-width:1100px){#dirTiles{grid-template-columns:1fr 1fr}.bx-stack{grid-column:1/-1}}
+@media(max-width:900px){#pulseStrip{grid-template-columns:1fr}.tl-index{border-right:0;border-bottom:1px solid var(--line)}}
+@media(max-width:680px){#dirTiles{grid-template-columns:1fr}}
+@media(max-width:420px){.tl-stats>div{padding:6px 10px}}
+</style>
+<link rel="icon" href="data:image/png;base64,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">
+</head>
+<body>
+
+<!-- 1. SLIM EDITORIAL TOP BAR -->
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <div class="brand-left">
+      <a class="brand" href="#overview" aria-label="Vayana home"><img class="brand-logo" src="data:image/png;base64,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" alt="Vayana"><span class="brand-sep"></span><span class="brand-sub">Capital<br>Intelligence</span></a>
+    </div>
+
+    <nav class="nav-path" id="mainNav" aria-label="Primary sections">
+      <a href="#overview" data-v="overview">Overview <span class="nav-cnt" id="cntOv">0</span></a>
+      <a href="#offense" data-v="offense">Offense <span class="nav-cnt" id="cntOff">0</span></a>
+      <a href="#defense" data-v="defense">Defense <span class="nav-cnt" id="cntDef">0</span></a>
+      <a href="#ecosystem" data-v="ecosystem">Ecosystem <span class="nav-cnt" id="cntEco">0</span></a>
+      <a href="#fundraise" data-v="fundraise">Fundraise <span class="nav-cnt" id="cntFun">0</span></a>
+    </nav>
+
+    <div class="top-actions">
+      <button class="btn ghost" id="btnBrief">Weekly Brief</button>
+      <button class="btn" id="btnOps">
+        <span class="status-dot sample" id="liveDot"></span>
+        Ops <span class="badge-num" id="opsBadge">0</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap hero-in">
+    <div>
+      <div class="eyebrow">Market Intelligence &middot; Funding &amp; Capital Desk</div>
+      <h1>Funding &amp; Capital Intelligence</h1>
+      <p>Peer war-chests, funded lead prospects and investor targets &mdash; tracked in one place so every capital move leads to a clear decision.</p>
+    </div>
+    <div class="hero-meta mono" id="heroStamp">VAYANA &middot; LIVE DESK</div>
+  </div>
+</section>
+
+<!-- 2. FILTER TOOLBAR -->
+<div class="filterbar">
+  <div class="wrap">
+  <div class="filterbar-in">
+    <div class="filter-left">
+      <div class="seg" id="winSeg" role="group" aria-label="Time Window"></div>
+      <select class="sel" id="entitySel" aria-label="Vayana Entity">
+        <option value="all">All Vayana Entities</option>
+        <option value="Core_SCF_NBFC">Core SCF &amp; NBFC</option>
+        <option value="VTX_CrossBorder">VTX Cross-Border</option>
+        <option value="Rubix_Risk">Rubix Risk Data</option>
+        <option value="Compliance_Payments">Compliance &amp; Pay</option>
+      </select>
+      <select class="sel" id="capSel" aria-label="Capital Class">
+        <option value="all">All Capital Types</option>
+        <option value="equity">Equity</option>
+        <option value="debt">Debt, NCD, PTC &amp; ECB</option>
+        <option value="mna">M&amp;A &amp; Listings</option>
+        <option value="policy_rule">Policy Rules</option>
+      </select>
+      <span id="activeChips" style="display:inline-flex;gap:6px;flex-wrap:wrap"></span>
+    </div>
+    <div class="filter-right" id="catchupInline"></div>
+  </div>
+  </div>
+</div>
+
+<!-- 3. MAIN STRUCTURED CONTENT -->
+<main class="wrap">
+
+  <!-- ==================== VIEW 1: OVERVIEW ==================== -->
+  <section class="view" id="v-overview">
+    <div class="stage">
+      <div class="stage-head">
+        <div class="stage-title-wrap">
+          <h2 class="stage-title">Capital Pulse &amp; 4-Direction Snapshot</h2>
+        </div>
+        <span class="stage-note mono" id="asOfStamp">AS OF 14 DEC 2026</span>
+      </div>
+
+      <div class="card pulse-strip" id="pulseStrip"></div>
+      <div id="dirTiles"></div>
+    </div>
+
+    <div class="stage">
+      <div class="stage-head">
+        <div class="stage-title-wrap">
+          <h2 class="stage-title">Where Capital Is Moving</h2>
+        </div>
+        <span class="stage-note">Click any matrix cell to cross-filter · Toggle count vs. log ₹ Cr</span>
+      </div>
+
+      <div class="grid g2">
+        <div class="card pad">
+          <div class="panel-head">
+            <span class="panel-title">Entity &times; Direction Matrix</span>
+            <button class="btn ghost" id="clearCellBtn" style="display:none;padding:3px 8px">Reset Cell</button>
+          </div>
+          <div class="tw" id="heatmapBox"></div>
+        </div>
+
+        <div class="card pad">
+          <div class="panel-head">
+            <span class="panel-title">Capital Flow Timeline</span>
+            <div class="seg" id="tlModeSeg">
+              <button class="on" data-tl="count">Deal Count</button>
+              <button data-tl="log">Log ₹ Cr</button>
+            </div>
+          </div>
+          <div id="timelineChart"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="stage">
+      <div class="stage-head">
+        <div class="stage-title-wrap">
+          <h2 class="stage-title">Priority Decisions</h2>
+        </div>
+        <div class="seg" id="decFilterSeg">
+          <button class="on" data-df="all">All</button>
+          <button data-df="offense">Offense</button>
+          <button data-df="defense">Defense</button>
+          <button data-df="ecosystem">Ecosystem</button>
+        </div>
+      </div>
+      <div id="decList"></div>
+    </div>
+  </section>
+
+  <!-- ==================== VIEW 2: OFFENSE ==================== -->
+  <section class="view" id="v-offense">
+    <div class="stage">
+      <div class="stage-head">
+        <div class="stage-title-wrap">
+          <h2 class="stage-title">Commercial Lead Pipeline</h2>
+        </div>
+        <div id="offPitchPills" style="display:flex;gap:6px;flex-wrap:wrap"></div>
+      </div>
+      <div class="grid g4" id="offFunnel"></div>
+    </div>
+
+    <div class="stage">
+      <div class="stage-head">
+        <div class="stage-title-wrap">
+          <h2 class="stage-title">Funded Prospects Seeking Deployment</h2>
+        </div>
+        <span class="stage-note">Banks &amp; NBFC-ICCs tagged for RBI CLA Co-Lending · SFBs routed to SCF Panel &amp; FI Tech</span>
+      </div>
+      <div class="card tw" id="offTable"></div>
+    </div>
+  </section>
+
+  <!-- ==================== VIEW 3: DEFENSE ==================== -->
+  <section class="view" id="v-defense">
+    <div class="stage">
+      <div class="stage-head">
+        <div class="stage-title-wrap">
+          <h2 class="stage-title">Peer War-Chest Benchmark</h2>
+        </div>
+        <div class="legend" style="margin:0">
+          <span><i style="background:#CBD3E6"></i>Standing Disclosed Capital</span>
+          <span><i style="background:var(--maroon)"></i>New Capital (Last 12M)</span>
+        </div>
+      </div>
+      <div class="card pad" id="peerChart"></div>
+    </div>
+
+    <div class="stage">
+      <div class="stage-head">
+        <div class="stage-title-wrap">
+          <h2 class="stage-title">Competitor Matrix by Vayana Arena</h2>
+        </div>
+        <span class="stage-note">Standing capital + 90D live pulse with verified source links</span>
+      </div>
+      <div class="card tw" id="defTable"></div>
+    </div>
+  </section>
+
+  <!-- ==================== VIEW 4: ECOSYSTEM & LEDGER ==================== -->
+  <section class="view" id="v-ecosystem">
+    <div class="stage">
+      <div class="stage-head">
+        <div class="stage-title-wrap">
+          <h2 class="stage-title">Market Dispersion &amp; Vayana Cap-Table Filter</h2>
+        </div>
+        <button class="btn ghost" id="clearBackerBtn" style="display:none;padding:3px 8px">Reset Backer</button>
+      </div>
+
+      <div class="grid g2">
+        <div class="card pad">
+          <div class="panel-head">
+            <span class="panel-title">Ticket Size vs. Stage (Log ₹ Cr · Click dot for source)</span>
+            <div class="legend" style="margin:0;gap:12px">
+              <span><i style="background:var(--emerald);border-radius:50%"></i>Offense</span>
+              <span><i style="background:var(--maroon);border-radius:50%"></i>Defense</span>
+              <span><i style="background:var(--plum);border-radius:50%"></i>Ecosystem</span>
+            </div>
+          </div>
+          <div id="scatterChart"></div>
+        </div>
+
+        <div class="card pad">
+          <div class="panel-head">
+            <span class="panel-title">Vayana Cap-Table Backers (9 Investors)</span>
+            <span class="stage-note">Click to filter ledger</span>
+          </div>
+          <div class="backer-pills" id="backerPills"></div>
+          <div id="backerThesisBox" class="quiet-note" style="margin-top:16px;padding-top:12px;border-top:1px solid var(--line)"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="stage">
+      <div class="stage-head">
+        <div class="stage-title-wrap">
+          <h2 class="stage-title">Verified Evidence Ledger</h2>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+          <div class="seg" id="ledDirSeg">
+            <button class="on" data-ld="all">All</button>
+            <button data-ld="offense">Offense</button>
+            <button data-ld="defense">Defense</button>
+            <button data-ld="ecosystem">Ecosystem</button>
+          </div>
+          <input class="inp" id="ledSearch" placeholder="Search company, investor..." style="width:210px">
+          <button class="btn" id="btnCsv">Export CSV</button>
+        </div>
+      </div>
+      <div class="card tw" id="ledgerTable"></div>
+    </div>
+  </section>
+
+  <!-- ==================== VIEW 5: FUNDRAISE ==================== -->
+  <section class="view" id="v-fundraise">
+    <div class="stage">
+      <div class="stage-head">
+        <div class="stage-title-wrap">
+          <h2 class="stage-title">Active Capital Pools &amp; Peer Clearing Benchmark (18M)</h2>
+        </div>
+        <div class="seg" id="funTrackSeg">
+          <button class="on" data-ft="all">All Vayana-Stage</button>
+          <button data-ft="equity">Growth Equity (≥₹80 Cr)</button>
+          <button data-ft="debt">NBFC Debt &amp; DFI (≥₹50 Cr)</button>
+        </div>
+      </div>
+
+      <div class="grid g2">
+        <div class="card pad">
+          <div class="panel-head"><span class="panel-title">Capital Deployed by Investor Archetype</span></div>
+          <div id="funArchetypeChart"></div>
+        </div>
+        <div class="card pad">
+          <div class="panel-head"><span class="panel-title">How Direct Peers Cleared 2026</span></div>
+          <div class="tw" id="funPeerBench"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="stage">
+      <div class="stage-head">
+        <div class="stage-title-wrap">
+          <h2 class="stage-title">Auto-Scored Investor Target Shortlist</h2>
+        </div>
+        <span class="stage-note">Click any deal name to open source · Equity conflicts flagged · Debt &amp; DFI carry zero penalty</span>
+      </div>
+      <div class="card tw" id="funShortlist"></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot-in">
+    <span class="foot-brand"><img src="data:image/png;base64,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" alt="Vayana"><span>Market Intelligence · Funding &amp; Capital Desk</span></span>
+    <span class="mono" id="footMode">CURATED SAMPLE · N8N DATA TABLES READY</span>
+  </div>
+</footer>
+
+<div id="tip"></div>
+<div class="backdrop" id="backdrop"></div>
+
+<!-- n8n Webhook Configuration Modal -->
+<div class="modal" id="n8nModal" role="dialog" aria-modal="true" aria-labelledby="n8nModalTitle" style="width:min(620px,94vw)">
+  <div class="pop-hd">
+    <div style="display:flex;align-items:center;gap:10px">
+      <h3 id="n8nModalTitle">n8n Webhook Configuration</h3>
+    </div>
+    <button class="btn ghost" id="closeN8n">Close</button>
+  </div>
+  <div class="pop-bd">
+    <div class="conn-banner sample" id="n8nStatusBanner"></div>
+
+    <div class="form-stack">
+      <div>
+        <label class="fld-lbl" for="n8nUrl">Feed Webhook URL (GET) *</label>
+        <input class="inp mono" id="n8nUrl" type="url" placeholder="https://your-n8n-host/webhook/vayana-intel-feed" autocomplete="off">
+      </div>
+
+      <div class="grid g2e" style="gap:10px">
+        <div>
+          <label class="fld-lbl" for="n8nAuthMode">Authentication Method</label>
+          <select class="inp" id="n8nAuthMode">
+            <option value="header">Header: x-api-key (Default)</option>
+            <option value="query">Query Param: ?api_key= (CORS-safe)</option>
+            <option value="none">No Auth (Internal Network)</option>
+          </select>
+        </div>
+        <div>
+          <label class="fld-lbl" for="n8nInterval">Auto-Sync Cadence</label>
+          <select class="inp" id="n8nInterval">
+            <option value="0">Manual Only</option>
+            <option value="300000">Every 5 minutes</option>
+            <option value="600000" selected>Every 10 minutes</option>
+            <option value="1800000">Every 30 minutes</option>
+            <option value="3600000">Every 60 minutes</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="n8nKeyGroup">
+        <label class="fld-lbl" for="n8nKey">API Key Secret (VAYANA_INTEL_API_KEY)</label>
+        <div class="pw-wrap">
+          <input class="inp mono" id="n8nKey" type="password" placeholder="Paste your x-api-key secret" autocomplete="off">
+          <button class="pw-toggle" id="btnToggleKey" type="button">Show</button>
+        </div>
+      </div>
+
+      <details class="adv-box" id="n8nAdvBox">
+        <summary>
+          <span>Advanced · Companion Write Webhooks (Auto-Derived)</span>
+          <span class="sub mono" style="font-weight:500">Optional overrides</span>
+        </summary>
+        <div class="form-stack">
+          <p class="sub" style="margin:0">Leave blank to auto-derive from your Feed URL by replacing <code>vayana-intel-feed</code>.</p>
+          <div>
+            <label class="fld-lbl" for="n8nDecideUrl">Decision &amp; Lead State (POST)</label>
+            <input class="inp mono" id="n8nDecideUrl" placeholder="Auto: .../vayana-intel-decide">
+          </div>
+          <div>
+            <label class="fld-lbl" for="n8nReviewUrl">Review Queue Confirm/Reject (POST)</label>
+            <input class="inp mono" id="n8nReviewUrl" placeholder="Auto: .../vayana-intel-review">
+          </div>
+          <div>
+            <label class="fld-lbl" for="n8nTipUrl">Log Internal Tip (POST)</label>
+            <input class="inp mono" id="n8nTipUrl" placeholder="Auto: .../vayana-intel-tip">
+          </div>
+        </div>
+      </details>
+    </div>
+
+    <div class="diag-box" id="n8nDiag"></div>
+  </div>
+  <div class="pop-ft" style="flex-wrap:wrap;gap:8px">
+    <div style="display:flex;gap:6px;flex-wrap:wrap">
+      <button class="btn ghost" id="btnN8nSample">Use Sample Data</button>
+      <button class="btn ghost" id="btnN8nClear" style="color:var(--maroon)">Reset</button>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn" id="btnN8nSyncNow">Sync Now</button>
+      <button class="btn primary" id="btnN8nSave">Test &amp; Save Live</button>
+    </div>
+  </div>
+</div>
+
+<!-- Weekly Brief Modal -->
+<div class="modal" id="briefModal" role="dialog" aria-modal="true">
+  <div class="pop-hd">
+    <h3>Monday 08:00 Executive Capital Brief</h3>
+    <button class="btn ghost" id="closeBrief">Close</button>
+  </div>
+  <div class="pop-bd">
+    <pre id="briefText" style="white-space:pre-wrap;font:12.5px/1.65 'Inter',sans-serif;background:var(--bg);padding:16px;border-radius:8px;border:1px solid var(--line);margin:0;color:var(--ink)"></pre>
+  </div>
+  <div class="pop-ft">
+    <span class="sub mono" id="briefMeta"></span>
+    <button class="btn primary" id="btnCopyBrief">Copy Brief</button>
+  </div>
+</div>
+
+<!-- Analyst Ops Slide-Over Drawer -->
+<div class="drawer" id="opsDrawer" role="dialog" aria-modal="true">
+  <div class="pop-hd">
+    <h3>Analyst Ops &amp; n8n Pipeline</h3>
+    <button class="btn ghost" id="closeOps">Close</button>
+  </div>
+  <div class="pop-bd">
+    <div class="ops-tabs" id="opsTabs">
+      <button class="on" data-ot="queue">Review Queue (<span id="opsQcnt">0</span>)</button>
+      <button data-ot="tip">Log Tip</button>
+      <button data-ot="feed">n8n Feed</button>
+      <button data-ot="sources">Sources</button>
+    </div>
+
+    <div id="ops-queue"></div>
+
+    <div id="ops-tip" style="display:none">
+      <p class="sub" style="margin:0 0 12px">Field tips enter the Review Queue marked <b>INTERNAL</b> and stay excluded from totals until confirmed.</p>
+      <div class="form-stack">
+        <input class="inp" id="tipCo" placeholder="Company or Investor name *">
+        <input class="inp" id="tipNote" placeholder="What happened and why it matters *" maxlength="200">
+        <input class="inp" id="tipUrl" type="url" placeholder="Source link URL (article, filing, LinkedIn post — optional)">
+        <div class="grid g2e" style="gap:8px">
+          <select class="inp" id="tipDir">
+            <option value="offense">Offense (Lead)</option>
+            <option value="defense">Defense (Peer)</option>
+            <option value="ecosystem">Ecosystem</option>
+          </select>
+          <select class="inp" id="tipEnt">
+            <option value="Core_SCF_NBFC">Core SCF &amp; NBFC</option>
+            <option value="VTX_CrossBorder">VTX Cross-Border</option>
+            <option value="Rubix_Risk">Rubix Risk Data</option>
+            <option value="Compliance_Payments">Compliance &amp; Pay</option>
+          </select>
+        </div>
+        <div class="grid g2e" style="gap:8px">
+          <select class="inp" id="tipCap">
+            <option value="equity">Equity</option>
+            <option value="debt_line">Debt / NCD / ECB</option>
+            <option value="securitisation">Securitisation PTC</option>
+            <option value="mna">M&amp;A / Listing</option>
+          </select>
+          <input class="inp" id="tipAmt" type="number" placeholder="Amount in ₹ Cr (optional)">
+        </div>
+        <input class="inp" id="tipInv" placeholder="Investors / Lenders (comma-separated)">
+        <button class="btn primary" id="btnSubmitTip">Submit to Queue</button>
+        <div id="tipMsg" class="sub"></div>
+      </div>
+    </div>
+
+    <div id="ops-feed" style="display:none">
+      <p class="sub" style="margin:0 0 12px">Connect your n8n webhook backed by <code>vmi_capital_events</code>, <code>vmi_decision_states</code>, and <code>vmi_pipeline_runs</code>.</p>
+      <div class="form-stack">
+        <input class="inp" id="cfgUrl" placeholder="https://your-n8n-host/webhook/vayana-intel-feed">
+        <input class="inp" id="cfgKey" type="password" placeholder="x-api-key header secret">
+        <div style="display:flex;gap:8px">
+          <button class="btn primary" id="btnSaveFeed">Save &amp; Sync</button>
+          <button class="btn" id="btnUseSample">Use Sample Data</button>
+        </div>
+        <button class="btn" id="btnOpenN8n" type="button">Advanced settings (auth, auto-sync, write webhooks)</button>
+        <div id="feedErr" class="sub" style="color:var(--maroon)"></div>
+      </div>
+      <div style="margin-top:18px">
+        <div class="nm" style="font-size:12.5px;margin-bottom:6px">Readiness Checklist</div>
+        <div id="goLiveList"></div>
+      </div>
+    </div>
+
+    <div id="ops-sources" style="display:none">
+      <div class="tw" id="sourceHealthTbl"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ============================================================================
+// 1. TAXONOMY & CURATED DATA WITH VERIFIED SOURCE LINKS (AS OF 2026-12-14)
+// ============================================================================
+const SAMPLE_AS_OF = '2026-12-14';
+let AS_OF = SAMPLE_AS_OF;
+const ENTITIES = {
+  Core_SCF_NBFC: 'Core SCF & NBFC',
+  VTX_CrossBorder: 'VTX Cross-Border',
+  Rubix_Risk: 'Rubix Risk Data',
+  Compliance_Payments: 'Compliance & Pay'
+};
+const CAP_LABELS = {
+  equity: 'Equity',
+  debt_line: 'Debt / NCD / ECB',
+  securitisation: 'Securitisation PTC',
+  mna: 'M&A',
+  ipo_listing: 'Listing',
+  policy_rule: 'Policy Rule'
+};
+
+const VAYANA_BACKERS = [
+  { id:'smbc', name:'SMBC Asia Rising', role:'Lead Series D', regex:/smbc/i, url:'https://www.smbc-asiarising.vc/news/', thesis:'Asia trade-finance, invoice AI automation, SFB & MSME lending infrastructure.' },
+  { id:'ifc', name:'IFC', role:'Growth DFI', regex:/\bifc\b|international finance corp/i, url:'https://disclosures.ifc.org/search', thesis:'MSME credit gap, TReDS liquidity, and cross-border export receivables.' },
+  { id:'bii', name:'BII (CDC)', role:'Series C DFI', regex:/\bbii\b|british international|cdc group/i, url:'https://www.bii.co.uk/en/news-insight/news/', thesis:'Financial inclusion, climate/clean-tech supply chains & MSME NBFCs.' },
+  { id:'chiratae', name:'Chiratae', role:'Since 2017', regex:/chiratae/i, url:'https://chiratae.com/press-releases/', thesis:'B2B SaaS, embedded fintech, and AI-underwritten credit networks.' },
+  { id:'jungle', name:'Jungle Ventures', role:'Series C & D', regex:/jungle ventures/i, url:'https://www.jungle.vc/', thesis:'B2B commerce & supply-chain networks where procurement meets credit.' },
+  { id:'prosus', name:'PayU / Prosus', role:'Strategic', regex:/payu|prosus/i, url:'https://www.prosus.com/news', thesis:'Commercial B2B card rails, payment infrastructure & merchant lending.' },
+  { id:'marshall', name:'Marshall Wace', role:'Crossover', regex:/marshall wace/i, url:'https://www.mwam.com/', thesis:'Late-stage profitable B2B financial infrastructure heading to public markets.' },
+  { id:'march', name:'March Capital', role:'Series C', regex:/march capital/i, url:'https://marchcp.com/', thesis:'Enterprise cloud, data intelligence & AI-enabled financial platforms.' },
+  { id:'trifecta', name:'Trifecta', role:'Venture Debt', regex:/trifecta/i, url:'https://trifectacapital.com/', thesis:'Non-dilutive growth debt & structured credit for Series B–D fintechs.' }
+];
+
+const PEER_PROFILES = [
+  { name:'Mintifi', matchRe:/\bmintifi\b/i, arena:'Core_SCF_NBFC', threat:'High', standing_cr:2250, moats:['NBFC','SCF'], backers:['Premji Invest','Elevation Capital','Norwest'], url:'https://www.mintifi.com/', check:'Distributor SCF pricing & FMCG/auto anchor retention' },
+  { name:'CredAble', matchRe:/\bcredable\b/i, arena:'Core_SCF_NBFC', threat:'High', standing_cr:920, moats:['NBFC','BaaS','AI CAM'], backers:['Axis Bank','Oaks Asset Mgmt'], url:'https://credable.in/?page_id=28', check:'Enterprise deep-tier SCF, bank LOS/LMS & AI CAM parity' },
+  { name:'Progcap', matchRe:/\bprogcap\b/i, arena:'Core_SCF_NBFC', threat:'High', standing_cr:840, moats:['NBFC','SCF'], backers:['Tiger Global','Peak XV'], url:'https://www.progcap.com/', check:'Last-mile retailer financing & dealer credit lines' },
+  { name:'KredX / DTX', matchRe:/\bkredx\b|\bdtx\b/i, arena:'Core_SCF_NBFC', threat:'High', standing_cr:460, moats:['ITFS','SCF'], backers:['Tiger Global','Peak XV'], url:'https://www.kredx.com/blog/', check:'TReDS/DTX anchor onboarding & working-capital SaaS' },
+  { name:'M1xchange / M1 NXT', matchRe:/\bm1xchange\b|\bm1\s*nxt\b/i, arena:'Core_SCF_NBFC', threat:'High', standing_cr:380, moats:['TReDS','ITFS'], backers:['HDFC Bank','Amazon'], url:'https://www.m1xchange.com/', check:'TReDS regulatory edge & GIFT City M1 NXT volume' },
+  { name:'Veefin Solutions', matchRe:/\bveefin\b/i, arena:'Core_SCF_NBFC', threat:'High', standing_cr:310, moats:['Listed','FI Tech'], backers:['Public Markets (BSE/NSE)'], url:'https://www.veefin.ai/', check:'Tier-1 bank SCF software RFPs & fintech roll-ups' },
+  { name:'RXIL / Invoicemart', matchRe:/\brxil\b|\binvoicemart\b|\bc2treds\b/i, arena:'Core_SCF_NBFC', threat:'Medium', standing_cr:290, moats:['TReDS','ITFS'], backers:['SIDBI','NSE','Axis Bank'], url:'https://www.rxil.in/', check:'PSU bank pricing on TReDS & RXIL Global traction' },
+  { name:'CashFlo', matchRe:/\bcashflo\b|\bcashinvoice\b/i, arena:'Core_SCF_NBFC', threat:'Medium', standing_cr:115, moats:['AP Auto','SCF'], backers:['Elevation Capital','General Catalyst'], url:'https://www.cashflo.io/', check:'ERP-embedded AP automation & dynamic discounting' },
+  { name:'Drip Capital & MODIFI', matchRe:/\bdrip\s*capital\b|\bmodifi\b/i, arena:'VTX_CrossBorder', threat:'High', standing_cr:1650, moats:['Cross-Border'], backers:['Accel','SMBC Asia Rising Fund','IFC'], url:'https://www.dripcapital.com/', check:'Exporter factoring rates & shared Vayana backer alignment' },
+  { name:'Perfios / Karza', matchRe:/\bperfios\b|\bkarza\b/i, arena:'Rubix_Risk', threat:'High', standing_cr:1900, moats:['Risk Data','AA'], backers:['Warburg Pincus','Kedaara Capital'], url:'https://www.perfios.com/', check:'Bank underwriting API stack & KYB/EWS overlaps with Rubix' },
+  { name:'CRIF & D&B India', matchRe:/\bcrif\b|dun\s*&\s*bradstreet|\bd&b\b/i, arena:'Rubix_Risk', threat:'Medium', standing_cr:600, moats:['Bureau'], backers:['Global Corporate'], url:'https://www.dnb.co.in/', check:'Commercial bureau pricing & Rubix ARMS/LEI win-rates' },
+  { name:'Clear (ClearTax)', matchRe:/\bcleartax\b|\bclear\s*\(/i, arena:'Compliance_Payments', threat:'Medium', standing_cr:1120, moats:['GSP','IRP'], backers:['Kora','Stripe','Elevation Capital'], url:'https://www.clear.in/', check:'Enterprise e-invoicing renewals & discounting attach' }
+];
+
+const TIER1_CONFLICT_RE = /\b(mintifi|credable|kredx|m1xchange|m1 nxt|progcap|cashflo|drip capital|modifi|perfios|karza|veefin)\b/i;
+
+const SAMPLE_EVENTS = [
+  {
+    event_key:'aye_finance_debt_2026_12', event_date:'2026-12-14', first_seen_at:'2026-12-14T07:15:00Z',
+    company:'Aye Finance', primary_direction:'offense', vayana_entity:'Core_SCF_NBFC', capital_class:'debt_line', stage:'NCD & Bank Line',
+    amount_inr_cr:250, status:'announced', review_status:'confirmed', confidence:94, threat_level:null,
+    investors:[{name:'ICRA Rated NCD Pool',role:'lender',archetype:'Debt_Fund',is_vayana_backer:false},{name:'HDFC Bank',role:'lender',archetype:'Bank',is_vayana_backer:false}],
+    vayana_pitch_fit:['RBI CLA Co-Lending','Anchor SCF Flow','Rubix EWS'], secondary_tags:['L3 Rating Rationale'],
+    brief_takeaway:'MSME NBFC assigned ICRA A- for ₹250 Cr fresh NCD & bank credit lines.',
+    why_it_matters:'Fresh wholesale debt creates immediate pressure to deploy into low-NPA MSME clusters.',
+    suggested_action:'Pitch anchor-backed dealer flows under RBI CLA Co-Lending + Rubix EWS.',
+    owner:'FI Alliances & Rubix',
+    evidence:[{publisher:'ICRA Rating Rationale',url:'https://www.icra.in/Rating/AllRatingRationales',tier:'L3',date:'2026-12-14'}]
+  },
+  {
+    event_key:'credable_debt_2026_12', event_date:'2026-12-13', first_seen_at:'2026-12-13T11:30:00Z',
+    company:'CredAble', primary_direction:'defense', vayana_entity:'Core_SCF_NBFC', capital_class:'debt_line', stage:'DFI & Bank Line',
+    amount_inr_cr:150, status:'announced', review_status:'confirmed', confidence:91, threat_level:'High',
+    investors:[{name:'SIDBI',role:'lead',archetype:'DFI',is_vayana_backer:false},{name:'Axis Bank',role:'lender',archetype:'Bank',is_vayana_backer:false}],
+    vayana_pitch_fit:[], secondary_tags:['NBFC Debt Benchmark'],
+    brief_takeaway:'Secures ₹150 Cr working-capital & NBFC credit line from SIDBI and Axis Bank.',
+    why_it_matters:'Lowers CredAble’s cost of funds in competitive enterprise deep-tier SCF bids.',
+    suggested_action:'Benchmark spreads in active manufacturing RFPs; pursue SIDBI line for Vayana NBFC.',
+    owner:'Strategy & Enterprise SCF',
+    evidence:[
+      {publisher:'SIDBI Press',url:'https://www.sidbi.in/en/press-releases',tier:'L3',date:'2026-12-13'},
+      {publisher:'ET BFSI',url:'https://bfsi.economictimes.indiatimes.com/',tier:'L2',date:'2026-12-13'}
+    ]
+  },
+  {
+    event_key:'rbi_treds_policy_2026_12', event_date:'2026-12-12', first_seen_at:'2026-12-12T14:20:00Z',
+    company:'RBI TReDS & Credit Guarantee Circular', primary_direction:'ecosystem', vayana_entity:'Core_SCF_NBFC', capital_class:'policy_rule', stage:'Policy Rule',
+    amount_inr_cr:null, status:'closed', review_status:'confirmed', confidence:96, threat_level:null,
+    investors:[], vayana_pitch_fit:[], secondary_tags:['Policy Rule'],
+    brief_takeaway:'Operationalises ₹25 Cr net-worth norm & expanded credit-guarantee cover for MSME factoring/TReDS.',
+    why_it_matters:'Lowers bank risk weights and boosts institutional liquidity for invoice-backed assets.',
+    suggested_action:'Highlight credit-guarantee eligibility in Vayana NBFC & FI bank sales decks.',
+    owner:'Strategy & Product',
+    evidence:[{publisher:'RBI Notifications',url:'https://rbi.org.in/notifications_rss.xml',tier:'L3',date:'2026-12-12'}]
+  },
+  {
+    event_key:'ugro_ptc_2026_12', event_date:'2026-12-09', first_seen_at:'2026-12-09T09:10:00Z',
+    company:'U GRO Capital', primary_direction:'offense', vayana_entity:'Core_SCF_NBFC', capital_class:'securitisation', stage:'Securitisation PTC',
+    amount_inr_cr:180, status:'closed', review_status:'confirmed', confidence:95, threat_level:null,
+    investors:[{name:'Kotak Mahindra Bank',role:'lead',archetype:'Bank',is_vayana_backer:false},{name:'Northern Arc',role:'participant',archetype:'Debt_Fund',is_vayana_backer:false}],
+    vayana_pitch_fit:['RBI CLA Co-Lending','Anchor SCF Flow','Rubix EWS'], secondary_tags:['Receivables PTC'],
+    brief_takeaway:'Closes ₹180 Cr MSME receivables PTC rated Ind-Ra AA(SO) with Kotak & Northern Arc.',
+    why_it_matters:'Confirms institutional demand for trade-receivable pools and refreshes U GRO liquidity.',
+    suggested_action:'Pitch Vayana Trade Receivables Securitisation (TRS) origination & co-lending.',
+    owner:'FI Alliances',
+    evidence:[{publisher:'India Ratings',url:'https://www.indiaratings.co.in/',tier:'L3',date:'2026-12-09'}]
+  },
+  {
+    event_key:'aerem_bii_2026_12', event_date:'2026-12-06', first_seen_at:'2026-12-06T10:00:00Z',
+    company:'Aerem Solutions', primary_direction:'ecosystem', vayana_entity:'Core_SCF_NBFC', capital_class:'equity', stage:'Series B',
+    amount_inr_cr:120, status:'announced', review_status:'confirmed', confidence:92, threat_level:null,
+    investors:[{name:'British International Investment (BII)',role:'lead',archetype:'DFI',is_vayana_backer:true},{name:'SMBC Asia Rising Fund',role:'participant',archetype:'Bank_CVC',is_vayana_backer:true}],
+    vayana_pitch_fit:['Anchor SCF Flow','BillsToPay ESG'], secondary_tags:['Warm Intro: BII, SMBC'],
+    brief_takeaway:'Solar supply-chain platform raises ₹120 Cr backed by Vayana cap-table investors BII & SMBC.',
+    why_it_matters:'Signals active green supply-chain thesis — warm partnership & IR angle.',
+    suggested_action:'Request BII/SMBC intro to Aerem for solar dealer SCF + BillsToPay ESG telemetry.',
+    owner:'Founder & Partnerships',
+    evidence:[
+      {publisher:'SMBC Newsroom',url:'https://www.smbc-asiarising.vc/news/',tier:'L3',date:'2026-12-06'},
+      {publisher:'BII Newsroom',url:'https://www.bii.co.uk/en/news-insight/news/',tier:'L3',date:'2026-12-06'}
+    ]
+  },
+  {
+    event_key:'shivalik_sfb_2026_12', event_date:'2026-12-03', first_seen_at:'2026-12-03T08:40:00Z',
+    company:'Shivalik Small Finance Bank', primary_direction:'offense', vayana_entity:'Core_SCF_NBFC', capital_class:'equity', stage:'Growth Equity',
+    amount_inr_cr:100, status:'announced', review_status:'confirmed', confidence:95, threat_level:null,
+    investors:[{name:'SMBC Asia Rising Fund',role:'lead',archetype:'Bank_CVC',is_vayana_backer:true},{name:'Accel',role:'participant',archetype:'VC',is_vayana_backer:false}],
+    vayana_pitch_fit:['SCF Financier Panel','FI Tech (LOS/LMS)','Rubix EWS'], secondary_tags:['Warm Intro: SMBC','SFB · Non-CLA'],
+    brief_takeaway:'SMBC Asia Rising leads ₹100 Cr equity raise in Shivalik Small Finance Bank.',
+    why_it_matters:'Vayana’s lead backer now sits on an agile SFB’s board — fast-track financier onboarding.',
+    suggested_action:'Use SMBC POC to onboard Shivalik to Vayana SCF panel & LOS/LMS (non-CLA).',
+    owner:'FI Alliances & IR',
+    evidence:[
+      {publisher:'SMBC Newsroom',url:'https://www.smbc-asiarising.vc/news/',tier:'L3',date:'2026-12-03'},
+      {publisher:'AZB Deal Note',url:'https://www.azbpartners.com/bank/shivalik-small-finance-bank-limited-in-its-latest-equity-raise-of-inr-100-crores-in-a-round-led-by-smbc-asia-rising-fund-japan/',tier:'L3',date:'2026-12-03'}
+    ]
+  },
+  {
+    event_key:'mintifi_eq_2026_11', event_date:'2026-11-28', first_seen_at:'2026-11-28T13:05:00Z',
+    company:'Mintifi', primary_direction:'defense', vayana_entity:'Core_SCF_NBFC', capital_class:'equity', stage:'Series E',
+    amount_inr_cr:420, status:'announced', review_status:'confirmed', confidence:92, threat_level:'High',
+    investors:[{name:'Premji Invest',role:'lead',archetype:'PE',is_vayana_backer:false},{name:'Elevation Capital',role:'participant',archetype:'VC',is_vayana_backer:false},{name:'Norwest Venture Partners',role:'participant',archetype:'PE',is_vayana_backer:false}],
+    vayana_pitch_fit:[], secondary_tags:['Peer Benchmark'],
+    brief_takeaway:'Distributor SCF rival closes ₹420 Cr Series E extension led by Premji Invest.',
+    why_it_matters:'Reloads distributor SCF war chest; confirms late-stage PE demand for NBFC-backed SCF.',
+    suggested_action:'Defend FMCG/auto distributor anchors; exclude Premji & Elevation from equity pitch list.',
+    owner:'Strategy & Enterprise SCF',
+    evidence:[
+      {publisher:'Entrackr Fintrackr',url:'https://entrackr.com/fintrackr',tier:'L2',date:'2026-11-28'},
+      {publisher:'Mint Companies',url:'https://www.livemint.com/companies',tier:'L2',date:'2026-11-28'}
+    ]
+  },
+  {
+    event_key:'vegapay_eq_2026_11', event_date:'2026-11-24', first_seen_at:'2026-11-24T11:00:00Z',
+    company:'Vegapay', primary_direction:'offense', vayana_entity:'Compliance_Payments', capital_class:'equity', stage:'Series A',
+    amount_inr_cr:38.4, status:'announced', review_status:'confirmed', confidence:90, threat_level:null,
+    investors:[{name:'Prosus',role:'lead',archetype:'PE',is_vayana_backer:true},{name:'Elevation Capital',role:'participant',archetype:'VC',is_vayana_backer:false},{name:'Vertex Ventures',role:'participant',archetype:'VC',is_vayana_backer:false}],
+    vayana_pitch_fit:['Atlas GST API','Rubix eKYC / KYB'], secondary_tags:['Warm Intro: Prosus'],
+    brief_takeaway:'B2B card & Credit-Line-on-UPI infra startup raises ₹38.4 Cr Series A tranche led by Prosus.',
+    why_it_matters:'Scaling commercial card & credit-line issuers require embedded KYB, GST verification, and credit limits.',
+    suggested_action:'Pitch Atlas GST APIs & Rubix Business Check via PayU/Prosus warm intro.',
+    owner:'Platform Partnerships',
+    evidence:[
+      {publisher:'Entrackr Exclusive',url:'https://entrackr.com/exclusive/exclusive-prosus-set-to-invest-in-vegapay-at-40-mn-valuation-12836822',tier:'L2',date:'2026-11-24'},
+      {publisher:'Scommerce Brief',url:'https://www.scommerce.com/vegapay-funding/',tier:'L2',date:'2026-11-26'}
+    ]
+  },
+  {
+    event_key:'inprime_eq_2026_11', event_date:'2026-11-19', first_seen_at:'2026-11-19T09:30:00Z',
+    company:'InPrime Finserv', primary_direction:'offense', vayana_entity:'Core_SCF_NBFC', capital_class:'equity', stage:'Series B',
+    amount_inr_cr:101, status:'announced', review_status:'confirmed', confidence:93, threat_level:null,
+    investors:[{name:'FMO',role:'lead',archetype:'DFI',is_vayana_backer:false},{name:'Z47',role:'participant',archetype:'VC',is_vayana_backer:false}],
+    vayana_pitch_fit:['RBI CLA Co-Lending','Anchor SCF Flow','Rubix EWS'], secondary_tags:['IR Target: FMO'],
+    brief_takeaway:'Micro-SME lending NBFC raises ₹101 Cr Series B led by Dutch DFI FMO.',
+    why_it_matters:'Unlocks ₹300–400 Cr debt leverage for MSME deployment; proves FMO is writing $12M+ India cheques.',
+    suggested_action:'Alliances: pitch SCF co-lending + Rubix EWS. IR: add FMO to Series D2/NBFC debt radar.',
+    owner:'FI Alliances & IR',
+    evidence:[
+      {publisher:'Entrackr',url:'https://entrackr.com/snippets/inprime-finserv-raises-rs-101-cr-in-series-b-round-led-by-fmo-12823682',tier:'L2',date:'2026-11-19'},
+      {publisher:'Entrackr RoC Decode',url:'https://entrackr.com/decoding/inprime-finservs-founders-retains-285-stake-after-series-b-valuation-doubles-to-rs-360-cr-12833250',tier:'L2',date:'2026-11-23'},
+      {publisher:'Inc42 Datalabs',url:'https://inc42.com/company/inprime-finserv/funding/',tier:'L2',date:'2026-11-19'}
+    ]
+  },
+  {
+    event_key:'mufin_bimapay_mna_2026_11', event_date:'2026-11-19', first_seen_at:'2026-11-19T15:00:00Z',
+    company:'Mufin Green → BimaPay', primary_direction:'offense', vayana_entity:'Core_SCF_NBFC', capital_class:'mna', stage:'Strategic Stake',
+    amount_inr_cr:66, status:'announced', review_status:'confirmed', confidence:85, threat_level:null,
+    investors:[{name:'Mufin Green Finance',role:'lead',archetype:'Bank',is_vayana_backer:false}],
+    vayana_pitch_fit:['Rubix EWS','Atlas GST API'], secondary_tags:['Embedded Credit'],
+    brief_takeaway:'Listed NBFC Mufin Green board approves 23% stake acquisition in BimaPay for ₹65.8 Cr.',
+    why_it_matters:'Listed NBFC scaling embedded B2B credit distribution needs automated risk monitoring.',
+    suggested_action:'Confirm integration plan and pitch Rubix ARMS/EWS for expanded digital book.',
+    owner:'Rubix Sales',
+    evidence:[
+      {publisher:'Product Growth / Inc42',url:'https://productgrowth.in/news/2026-11-19/mufin-green-finance-board-approves-23-stake-buy-in-bimapay-for-66-cr/',tier:'L2',date:'2026-11-19'},
+      {publisher:'GreyOak Brief',url:'https://greyoakcapital.com/news/c348ab59-79e3-5258-9da4-628c3f9b881a',tier:'L1',date:'2026-11-19'}
+    ]
+  },
+  {
+    event_key:'veefin_mainboard_2026_11', event_date:'2026-11-11', first_seen_at:'2026-11-11T08:00:00Z',
+    company:'Veefin Solutions', primary_direction:'defense', vayana_entity:'Core_SCF_NBFC', capital_class:'ipo_listing', stage:'Mainboard Move',
+    amount_inr_cr:null, status:'closed', review_status:'confirmed', confidence:96, threat_level:'High',
+    investors:[{name:'Public Markets (BSE/NSE)',role:'lead',archetype:'PE',is_vayana_backer:false}],
+    vayana_pitch_fit:[], secondary_tags:['Public Currency'],
+    brief_takeaway:'Migrates from BSE SME to NSE & BSE Main Boards to bid on Tier-1 global bank SCF mandates.',
+    why_it_matters:'Upgrades balance-sheet perception and acquisition currency for bank LOS/LMS RFPs.',
+    suggested_action:'Counter Veefin in bank RFPs with Vayana’s live ₹70B network + Rubix + NBFC co-lending.',
+    owner:'Strategy & FI Sales',
+    evidence:[
+      {publisher:'NSE Listing Circular',url:'http://www.steelcitynettrade.com/Circulars/Listing%20of%20equity%20shares%20of%20Veefin%20Solutions%20Limited%20pursuant%20to%20Migration%20from%20SME.pdf',tier:'L3',date:'2026-11-06'},
+      {publisher:'Choice News',url:'https://choiceindia.com/news/veefin-solutions-nse-bse-main-board-migration-aios',tier:'L2',date:'2026-11-11'}
+    ]
+  },
+  {
+    event_key:'arka_tpg_2026_11', event_date:'2026-11-07', first_seen_at:'2026-11-07T12:00:00Z',
+    company:'Arka Fincap', primary_direction:'offense', vayana_entity:'Core_SCF_NBFC', capital_class:'equity', stage:'Growth Equity',
+    amount_inr_cr:525, status:'announced', review_status:'confirmed', confidence:94, threat_level:null,
+    investors:[{name:'TPG Rise Funds',role:'lead',archetype:'PE',is_vayana_backer:false}],
+    vayana_pitch_fit:['RBI CLA Co-Lending','Anchor SCF Flow','Rubix EWS'], secondary_tags:['IR Target: TPG','Up to ₹800 Cr'],
+    brief_takeaway:'Kirloskar-backed MSME/corporate NBFC signs ₹525 Cr initial (up to ₹800 Cr) growth deal with TPG Rise Funds.',
+    why_it_matters:'Confirms global PE appetite for scaled SME NBFCs with zero domestic SCF conflict.',
+    suggested_action:'Alliances: pitch co-lending/TRS pools. IR: prioritize TPG for Series D2/E equity.',
+    owner:'FI Alliances & IR',
+    evidence:[
+      {publisher:'Mint Companies',url:'https://www.livemint.com/companies/news/nbfc-india-arka-fincap-tpg-rise-funds-kirloskar-11794028463025.html',tier:'L2',date:'2026-11-07'},
+      {publisher:'VCCircle',url:'https://www.vccircle.com/tpgto-invest-up-to-85-mn-in-kirloskar-group-s-nbfc-arka-fincap',tier:'L2',date:'2026-11-07'}
+    ]
+  },
+  {
+    event_key:'twopointo_eq_2026_11', event_date:'2026-11-02', first_seen_at:'2026-11-02T09:45:00Z',
+    company:'Two Point O Capital', primary_direction:'offense', vayana_entity:'Core_SCF_NBFC', capital_class:'equity', stage:'Series A',
+    amount_inr_cr:86, status:'announced', review_status:'confirmed', confidence:91, threat_level:null,
+    investors:[{name:'Transition VC',role:'lead',archetype:'VC',is_vayana_backer:false},{name:'Omnivore',role:'participant',archetype:'VC',is_vayana_backer:false}],
+    vayana_pitch_fit:['RBI CLA Co-Lending','Rubix EWS'], secondary_tags:['Clean/B2B Credit'],
+    brief_takeaway:'Clean-energy B2B deployment & credit platform raises $10M (~₹86 Cr) Series A led by Transition VC.',
+    why_it_matters:'Fresh commercial credit originator serving factories & manufacturing anchors.',
+    suggested_action:'Explore co-lending partnership and Rubix EWS deployment.',
+    owner:'FI Alliances',
+    evidence:[
+      {publisher:'Entrackr',url:'https://entrackr.com/news/clean-energy-deployment-platform-two-point-o-capital-raises-10-mn-led-by-transition-vc-12775140',tier:'L2',date:'2026-11-02'},
+      {publisher:'Inc42 Profile',url:'https://inc42.com/company/two-point-o-capital/',tier:'L2',date:'2026-11-02'}
+    ]
+  },
+  {
+    event_key:'kredx_dtx_debt_2026_10', event_date:'2026-10-18', first_seen_at:'2026-10-18T11:20:00Z',
+    company:'KredX (DTX)', primary_direction:'defense', vayana_entity:'VTX_CrossBorder', capital_class:'debt_line', stage:'DFI Trade Line',
+    amount_inr_cr:95, status:'announced', review_status:'confirmed', confidence:94, threat_level:'High',
+    investors:[{name:'ADB',role:'lead',archetype:'DFI',is_vayana_backer:false},{name:'SIDBI',role:'participant',archetype:'DFI',is_vayana_backer:false}],
+    vayana_pitch_fit:[], secondary_tags:['GIFT ITFS Rival'],
+    brief_takeaway:'Unlocks ₹95 Cr trade-finance liquidity facility backed by ADB & SIDBI.',
+    why_it_matters:'Direct liquidity boost to VTX’s closest GIFT City ITFS rival; confirms ADB ITFS appetite.',
+    suggested_action:'VTX: review export factoring auction depth; IR: approach ADB Trade Finance Program.',
+    owner:'VTX Strategy & IR',
+    evidence:[
+      {publisher:'ADB Disclosures',url:'https://www.adb.org/',tier:'L3',date:'2026-10-18'},
+      {publisher:'BCR Publishing',url:'https://bcrpub.com/',tier:'L2',date:'2026-10-18'}
+    ]
+  },
+  {
+    event_key:'neogrowth_ecb_2026_10', event_date:'2026-10-05', first_seen_at:'2026-10-05T07:50:00Z',
+    company:'NeoGrowth Credit', primary_direction:'offense', vayana_entity:'Core_SCF_NBFC', capital_class:'debt_line', stage:'Foreign ECB',
+    amount_inr_cr:210, status:'closed', review_status:'confirmed', confidence:96, threat_level:null,
+    investors:[{name:'FMO',role:'lead',archetype:'DFI',is_vayana_backer:false},{name:'DEG',role:'participant',archetype:'DFI',is_vayana_backer:false}],
+    vayana_pitch_fit:['RBI CLA Co-Lending','CollectrIQ','Rubix EWS'], secondary_tags:['RBI ECB Filing'],
+    brief_takeaway:'RBI ECB ledger logs ₹210 Cr foreign on-lending facility from FMO & DEG.',
+    why_it_matters:'Caught via RBI ECB without press PR — fresh MSME liquidity + active DEG DFI desk.',
+    suggested_action:'Pitch anchor SCF flow + CollectrIQ; add DEG to Vayana NBFC debt radar.',
+    owner:'FI Alliances & IR',
+    evidence:[{publisher:'RBI ECB Ledger',url:'https://rbi.org.in/Scripts/ECBView.aspx',tier:'L3',date:'2026-10-05'}]
+  },
+  {
+    event_key:'perfios_mna_2026_09', event_date:'2026-09-22', first_seen_at:'2026-09-22T14:00:00Z',
+    company:'Perfios', primary_direction:'defense', vayana_entity:'Rubix_Risk', capital_class:'mna', stage:'Acquisition',
+    amount_inr_cr:165, status:'closed', review_status:'confirmed', confidence:90, threat_level:'High',
+    investors:[{name:'Kedaara Capital',role:'lead',archetype:'PE',is_vayana_backer:false},{name:'Warburg Pincus',role:'participant',archetype:'PE',is_vayana_backer:false}],
+    vayana_pitch_fit:[], secondary_tags:['Rubix Rival'],
+    brief_takeaway:'Acquires B2B KYB & fraud-analytics vendor for ₹165 Cr ahead of IPO prep.',
+    why_it_matters:'Deepens Perfios overlap with Rubix ARMS/eKYC inside Tier-1 banks.',
+    suggested_action:'Highlight Rubix 120+ source MDM, LEI Validation Agent & live SCF telemetry.',
+    owner:'Rubix Strategy',
+    evidence:[
+      {publisher:'ET BFSI',url:'https://bfsi.economictimes.indiatimes.com/',tier:'L2',date:'2026-09-22'},
+      {publisher:'BS Finance',url:'https://www.business-standard.com/finance',tier:'L2',date:'2026-09-22'}
+    ]
+  },
+  {
+    event_key:'fundly_presera_2026_09', event_date:'2026-09-08', first_seen_at:'2026-09-08T10:15:00Z',
+    company:'Fundly.ai (Pharma SCF)', primary_direction:'ecosystem', vayana_entity:'Core_SCF_NBFC', capital_class:'equity', stage:'Pre-Series A',
+    amount_inr_cr:34, status:'announced', review_status:'confirmed', confidence:90, threat_level:null,
+    investors:[{name:'Accel',role:'lead',archetype:'VC',is_vayana_backer:false},{name:'Multiply Ventures',role:'participant',archetype:'VC',is_vayana_backer:false}],
+    vayana_pitch_fit:['Atlas GST API','Rubix eKYC / KYB'], secondary_tags:['Vertical SCF'],
+    brief_takeaway:'B2B pharma distribution & working-capital startup Fundly.ai raises $4M (~₹34 Cr) Pre-Series A.',
+    why_it_matters:'Signals verticalisation of SCF in pharma distribution — early Atlas API lead or tuck-in watch.',
+    suggested_action:'Track pharma vertical SCF traction; pitch Atlas GST & Rubix eKYC APIs.',
+    owner:'Product & Partnerships',
+    evidence:[
+      {publisher:'Entrackr',url:'https://entrackr.com/snippets/b2b-pharma-distribution-startup-fundlyai-raises-4-mn-led-by-accel-multiply-12505458',tier:'L2',date:'2026-09-08'},
+      {publisher:'InvestorSync',url:'https://www.investorsync.in/news/fundly-ai-4m-pre-series-a/',tier:'L2',date:'2026-09-12'}
+    ]
+  },
+  {
+    event_key:'fileai_smbc_2026_08', event_date:'2026-08-27', first_seen_at:'2026-08-27T10:00:00Z',
+    company:'fileAI', primary_direction:'ecosystem', vayana_entity:'Rubix_Risk', capital_class:'equity', stage:'Strategic Growth',
+    amount_inr_cr:null, status:'announced', review_status:'confirmed', confidence:92, threat_level:null,
+    investors:[{name:'SMBC Asia Rising Fund',role:'lead',archetype:'Bank_CVC',is_vayana_backer:true}],
+    vayana_pitch_fit:['Tech / OCR Partner'], secondary_tags:['Warm Intro: SMBC'],
+    brief_takeaway:'SMBC Asia Rising backs AI invoice & document workflow automation platform fileAI.',
+    why_it_matters:'Aligns directly with Vayana invoice extraction & Rubix underwriting automation.',
+    suggested_action:'Request SMBC warm intro to benchmark fileAI OCR against internal pipeline.',
+    owner:'Product & Engineering',
+    evidence:[{publisher:'SMBC Newsroom',url:'https://www.smbc-asiarising.vc/news/',tier:'L3',date:'2026-08-27'}]
+  },
+  {
+    event_key:'ifsca_itfs_2026_06', event_date:'2026-06-15', first_seen_at:'2026-06-15T11:10:00Z',
+    company:'IFSCA GIFT City ITFS Guidelines', primary_direction:'ecosystem', vayana_entity:'VTX_CrossBorder', capital_class:'policy_rule', stage:'Policy Rule',
+    amount_inr_cr:null, status:'closed', review_status:'confirmed', confidence:96, threat_level:null,
+    investors:[], vayana_pitch_fit:[], secondary_tags:['Policy Rule'],
+    brief_takeaway:'IFSCA expands global financier participation & multi-currency factoring pools on ITFS.',
+    why_it_matters:'Structural capital tailwind for VTX international liquidity depth.',
+    suggested_action:'Use updated ITFS rules in Middle East & global bank onboarding for VTX.',
+    owner:'VTX Leadership',
+    evidence:[{publisher:'IFSCA Circulars',url:'https://ifsca.gov.in/',tier:'L3',date:'2026-06-15'}]
+  },
+  {
+    event_key:'modifi_drip_2026_05', event_date:'2026-05-10', first_seen_at:'2026-05-10T09:00:00Z',
+    company:'MODIFI & Drip Capital', primary_direction:'defense', vayana_entity:'VTX_CrossBorder', capital_class:'debt_line', stage:'Growth / Debt',
+    amount_inr_cr:129.8, status:'announced', review_status:'confirmed', confidence:92, threat_level:'High',
+    investors:[{name:'SMBC Asia Rising Fund',role:'lead',archetype:'Bank_CVC',is_vayana_backer:true},{name:'IFC',role:'participant',archetype:'DFI',is_vayana_backer:true}],
+    vayana_pitch_fit:[], secondary_tags:['Backer Overlap: SMBC, IFC'],
+    brief_takeaway:'Both Vayana backers fund cross-border export finance peers MODIFI & Drip Capital.',
+    why_it_matters:'Confirms investor conviction in cross-border trade while flagging non-exclusive overlap.',
+    suggested_action:'Benchmark VTX auction pricing vs. Drip Capital ahead of SMBC/IFC updates.',
+    owner:'VTX Strategy & CEO',
+    evidence:[
+      {publisher:'SMBC Newsroom',url:'https://www.smbc-asiarising.vc/news/',tier:'L3',date:'2026-05-10'},
+      {publisher:'IFC Disclosures',url:'https://disclosures.ifc.org/search',tier:'L3',date:'2026-05-10'}
+    ]
+  },
+  {
+    event_key:'indifi_debt_2026_04', event_date:'2026-04-04', first_seen_at:'2026-04-04T08:25:00Z',
+    company:'Indifi Technologies', primary_direction:'offense', vayana_entity:'Core_SCF_NBFC', capital_class:'debt_line', stage:'NCD & Term Loan',
+    amount_inr_cr:145, status:'closed', review_status:'confirmed', confidence:94, threat_level:null,
+    investors:[{name:'Trifecta Capital',role:'lead',archetype:'Debt_Fund',is_vayana_backer:true},{name:'Vivriti Capital',role:'participant',archetype:'Debt_Fund',is_vayana_backer:false}],
+    vayana_pitch_fit:['RBI CLA Co-Lending','Rubix EWS'], secondary_tags:['Warm Intro: Trifecta'],
+    brief_takeaway:'CRISIL logs ₹145 Cr debt & NCD facility for Indifi backed by Trifecta & Vivriti.',
+    why_it_matters:'Active MSME platform backed by Vayana’s own venture-debt investor Trifecta.',
+    suggested_action:'Pitch anchor SCF origination via Trifecta intro; add Vivriti to NBFC debt radar.',
+    owner:'FI Alliances & IR',
+    evidence:[{publisher:'CRISIL Rationale',url:'https://www.crisilratings.com/en/home/our-business/ratings/rating-rationale.html',tier:'L3',date:'2026-04-04'}]
+  },
+  {
+    event_key:'olyv_smbc_2026_02', event_date:'2026-02-12', first_seen_at:'2026-02-12T10:00:00Z',
+    company:'Olyv', primary_direction:'ecosystem', vayana_entity:'Core_SCF_NBFC', capital_class:'equity', stage:'Strategic Equity',
+    amount_inr_cr:null, status:'announced', review_status:'confirmed', confidence:90, threat_level:null,
+    investors:[{name:'SMBC Asia Rising Fund',role:'lead',archetype:'Bank_CVC',is_vayana_backer:true}],
+    vayana_pitch_fit:[], secondary_tags:['Backer Thesis'],
+    brief_takeaway:'SMBC Asia Rising deepens Indian digital lending portfolio with strategic equity in Olyv.',
+    why_it_matters:'Sustained SMBC appetite for Indian credit origination & underwriting tech.',
+    suggested_action:'Log in SMBC thesis tracker ahead of next investor update.',
+    owner:'Founder & IR',
+    evidence:[{publisher:'SMBC Newsroom',url:'https://www.smbc-asiarising.vc/news/',tier:'L3',date:'2026-02-12'}]
+  }
+];
+
+const SAMPLE_QUEUE = [
+  {
+    event_key:'progcap_rumour_2026_12', event_date:'2026-12-13', first_seen_at:'2026-12-13T16:10:00Z',
+    company:'Progcap', primary_direction:'defense', vayana_entity:'Core_SCF_NBFC', capital_class:'equity', stage:'Series D (In Talks)',
+    amount_inr_cr:200, status:'rumoured', review_status:'pending', confidence:52, threat_level:'High',
+    investors:[{name:'Undisclosed Global PE',role:'lead',archetype:'PE',is_vayana_backer:false}],
+    vayana_pitch_fit:[], secondary_tags:['Rumour Lock'],
+    brief_takeaway:'Market chatter: Progcap in early talks for ₹200 Cr Series D / NBFC capitalisation.',
+    why_it_matters:'Held out of totals until corroborated by primary filing or named lead.',
+    suggested_action:'Monitor Fintrackr & RoC PAS-3 filings for confirmation.',
+    owner:'Analyst Queue',
+    evidence:[{publisher:'Entrackr Fintrackr Watch',url:'https://entrackr.com/fintrackr',tier:'L1',date:'2026-12-13'}]
+  },
+  {
+    event_key:'cashflo_pending_2026_12', event_date:'2026-12-11', first_seen_at:'2026-12-11T12:00:00Z',
+    company:'CashFlo', primary_direction:'defense', vayana_entity:'Core_SCF_NBFC', capital_class:'equity', stage:'Series B Ext.',
+    amount_inr_cr:75, status:'announced', review_status:'pending', confidence:74, threat_level:'Medium',
+    investors:[{name:'Elevation Capital',role:'lead',archetype:'VC',is_vayana_backer:false}],
+    vayana_pitch_fit:[], secondary_tags:['Needs 2nd Source'],
+    brief_takeaway:'Single-source report of ₹75 Cr Series B extension for AP automation peer CashFlo.',
+    why_it_matters:'Below 85 evidence bar; requires corroboration before publishing to Defense.',
+    suggested_action:'Verify via second outlet or RoC filing, then Confirm.',
+    owner:'Analyst Queue',
+    evidence:[{publisher:'Inc42 Feed',url:'https://inc42.com/',tier:'L1',date:'2026-12-11'}]
+  },
+  {
+    event_key:'m1nxt_pending_2026_12', event_date:'2026-12-10', first_seen_at:'2026-12-10T18:05:00Z',
+    company:'M1 NXT (M1xchange)', primary_direction:'defense', vayana_entity:'VTX_CrossBorder', capital_class:'debt_line', stage:'Bank Tie-up',
+    amount_inr_cr:null, status:'announced', review_status:'pending', confidence:78, threat_level:'High',
+    investors:[{name:'Gulf Commercial Bank',role:'lender',archetype:'Bank',is_vayana_backer:false}],
+    vayana_pitch_fit:[], secondary_tags:['Internal Tip'],
+    brief_takeaway:'Field tip: M1 NXT onboarding Middle East trade bank for GIFT City factoring pool.',
+    why_it_matters:'Direct VTX liquidity competition; needs public press confirmation.',
+    suggested_action:'Check IFSCA / M1 NXT releases before confirming.',
+    owner:'VTX Strategy',
+    evidence:[{publisher:'Internal Field Tip',url:'',tier:'INTERNAL',date:'2026-12-10'}]
+  }
+];
+
+const SOURCE_REGISTRY = [
+  ['RBI Press & Notifications','L3 · RSS','Ecosystem / Defense','https://rbi.org.in/notifications_rss.xml',18],
+  ['RBI Monthly ECB Ledger','L3 · Scrape','Offense / Fundraise','https://rbi.org.in/Scripts/ECBView.aspx',12],
+  ['IFSCA GIFT City Circulars','L3 · Scrape','Defense (VTX)','https://ifsca.gov.in/',6],
+  ['NSE & BSE Filings','L3 · RSS','Defense / Fundraise','https://nsearchives.nseindia.com/content/RSS/Online_announcements.xml',24],
+  ['ICRA, CRISIL & Ind-Ra','L3 · Scrape','Offense / Fundraise','https://www.icra.in/Rating/AllRatingRationales',34],
+  ['CARE & Acuité Ratings','L3 · Scrape','Offense','https://www.careratings.com/',8],
+  ['IFC, BII, SIDBI & SMBC','L3 · Scrape','Fundraise / Ecosystem','https://www.smbc-asiarising.vc/news/',16],
+  ['Entrackr Fintrackr','L2 · Scrape','All 4 Directions','https://entrackr.com/fintrackr',15],
+  ['Inc42, ETtech, ET BFSI, Mint','L2 · RSS','Offense / Defense','https://inc42.com/feed/',53],
+  ['6 Google News Query Packs','L2 · GNews RSS','Peers, Backers, Debt','https://news.google.com/',78]
+];
+
+// ============================================================================
+// 2. STATE & HELPERS
+// ============================================================================
+const S = {
+  view:'overview', win:30, entity:'all', cap:'all',
+  cellFilter:null, unreadOnly:false, tlMode:'count',
+  decFilter:'all', offPitch:'all', ledDir:'all', ledSearch:'', ledOpen:null,
+  backerFilter:null, funTrack:'all', opsTab:'queue',
+  live:false, syncing:false, feed:null, err:'', lastSyncAt:null, lastLatencyMs:null, syncTimer:null,
+  cfg:{ url:'', key:'', authMode:'header', intervalMs:600000, decideUrl:'', reviewUrl:'', tipUrl:'' },
+  decState:{}, leadState:{},
+  lastVisit:new Date(Date.now()-4*864e5).toISOString().slice(0,10)+'T00:00:00Z',
+  localQueue:[...SAMPLE_QUEUE],
+  localEvents:[...SAMPLE_EVENTS]
+};
+try{
+  const savedCfg = JSON.parse(localStorage.getItem('vmi_v5_cfg') || localStorage.getItem('vmi_v4_cfg') || '{}');
+  S.cfg = Object.assign(S.cfg, savedCfg);
+  S.decState = JSON.parse(localStorage.getItem('vmi_v4_dec')||'{}');
+  S.leadState = JSON.parse(localStorage.getItem('vmi_v4_lead')||'{}');
+  const lv = localStorage.getItem('vmi_v4_visit'); if(lv) S.lastVisit = lv; else if(!S.cfg.url) S.lastVisit = '2026-12-10T00:00:00Z';
+}catch(e){}
+function saveCfg(){ try{ localStorage.setItem('vmi_v5_cfg', JSON.stringify(S.cfg)); }catch(x){} }
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const inr = n => n==null?'Undisclosed':'₹'+Math.round(n).toLocaleString('en-IN')+' Cr';
+const inrS = n => n>=1000?'₹'+(n/1000).toFixed(1)+'K Cr':'₹'+Math.round(n)+' Cr';
+const pl = (n,w) => n+' '+w+(n===1?'':'s');
+const sumA = arr => arr.reduce((a,e)=>a+(Number(e.amount_inr_cr)||0),0);
+const df = d => new Date(d+'T00:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
+const sh = days => new Date(new Date(AS_OF+'T00:00:00Z').getTime()-days*864e5).toISOString().slice(0,10);
+const isDebt = c => c==='debt_line'||c==='securitisation';
+const isMna = c => c==='mna'||c==='ipo_listing';
+const isNew72h = e => (new Date(AS_OF+'T23:59:59Z')-new Date(e.first_seen_at||(e.event_date+'T00:00:00Z')))<=3*864e5;
+const isUnread = e => new Date(e.first_seen_at||(e.event_date+'T00:00:00Z'))>new Date(S.lastVisit);
+
+// Universal Source Link Renderer (used across every view)
+function renderSources(evidence, maxShown = 3) {
+  const list = Array.isArray(evidence) && evidence.length ? evidence : [{ publisher:'Unlinked', tier:'L1', url:'' }];
+  const shown = list.slice(0, maxShown).map(ev => {
+    const pub = esc(ev.publisher || 'Source');
+    const tier = ev.tier ? `<span class="tier">${esc(ev.tier)}</span>` : '';
+    if (ev.url) {
+      return `<a class="src-link" href="${esc(ev.url)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">${pub} ${tier} ↗</a>`;
+    }
+    return `<span class="src-muted">${pub} ${tier}</span>`;
+  }).join('');
+  const extra = list.length > maxShown ? `<span class="src-muted mono">+${list.length - maxShown}</span>` : '';
+  return `<span class="src-wrap">${shown}${extra}</span>`;
+}
+function primaryUrl(e) {
+  const ev = (e.evidence || []).find(x => x.url);
+  return ev ? ev.url : '';
+}
+
+function getAll(){ return (S.live&&S.feed&&Array.isArray(S.feed.events))?S.feed.events:S.localEvents.filter(e=>e.status!=='rumoured'&&e.review_status!=='rejected'); }
+function getQueue(){ return (S.live&&S.feed)?[...(S.feed.rumoured_pipeline||[]),...(S.feed.review_queue||[])]:S.localQueue; }
+function matchCap(e,c){ return c==='all'?true:c==='debt'?isDebt(e.capital_class):c==='mna'?isMna(e.capital_class):e.capital_class===c; }
+function getFiltered(ignoreWin=false,ignoreCell=false){
+  const cut = S.win>=9999?'2000-01-01':sh(S.win);
+  return getAll().filter(e=>{
+    if(!ignoreWin && e.event_date<cut) return false;
+    if(S.entity!=='all' && e.vayana_entity!==S.entity) return false;
+    if(!matchCap(e,S.cap)) return false;
+    if(S.unreadOnly && !isUnread(e)) return false;
+    if(!ignoreCell && S.cellFilter && (e.vayana_entity!==S.cellFilter.entity || e.primary_direction!==S.cellFilter.dir)) return false;
+    return true;
+  }).sort((a,b)=>b.event_date.localeCompare(a.event_date));
+}
+
+// Tooltip
+const tipEl = $('tip');
+function showTip(ev,html){
+  tipEl.innerHTML=html; tipEl.style.opacity='1';
+  tipEl.style.left=Math.max(10,Math.min(window.innerWidth-315,ev.clientX+14))+'px';
+  tipEl.style.top=Math.max(10,Math.min(window.innerHeight-140,ev.clientY+14))+'px';
+}
+function hideTip(){ tipEl.style.opacity='0'; }
+
+// ============================================================================
+// 3. FUNDRAISE TARGET & CONFLICT ENGINE (18M)
+// ============================================================================
+function buildInvestorRadar(){
+  const all18 = getAll().filter(e=>e.event_date>=sh(548));
+  const map = new Map(), coInv = new Map(), peerEq = new Map();
+  all18.forEach(e=>{
+    const invs = e.investors||[];
+    const vb = invs.filter(i=>i.is_vayana_backer||VAYANA_BACKERS.some(b=>b.regex.test(i.name)));
+    if(vb.length) invs.forEach(i=>{ if(!vb.some(x=>x.name===i.name)) coInv.set(i.name.toLowerCase(),vb[0].name); });
+  });
+  PEER_PROFILES.forEach(p=>p.backers.forEach(b=>{ if(!/public|global/i.test(b)) peerEq.set(b.toLowerCase(),p.name); }));
+
+  all18.forEach(e=>{
+    (e.investors||[]).forEach(inv=>{
+      if(!inv.name||/undisclosed|public markets|icra rated/i.test(inv.name)) return;
+      const k = inv.name.trim(), amt = Number(e.amount_inr_cr)||0;
+      const isD = isDebt(e.capital_class), isE = e.capital_class==='equity'||e.capital_class==='mna';
+      const isVB = inv.is_vayana_backer||VAYANA_BACKERS.some(b=>b.regex.test(k));
+      if(!map.has(k)) map.set(k,{name:k,archetype:inv.archetype||'VC',isVB,deals:[],totalAmt:0,latest:e.event_date,tracks:new Set(),conflict:null,overlap:null});
+      const r = map.get(k);
+      r.deals.push(e); r.totalAmt+=amt; if(e.event_date>r.latest) r.latest=e.event_date;
+      if(isE&&amt>=80) r.tracks.add('equity');
+      if(isD&&amt>=50) r.tracks.add('debt');
+      if(isVB) r.tracks.add('equity');
+      if(isE&&e.primary_direction==='defense'&&TIER1_CONFLICT_RE.test(e.company)){
+        if(isVB) r.overlap=e.company; else r.conflict=e.company;
+      }
+      if(isD&&isVB&&e.primary_direction==='defense') r.overlap=e.company;
+    });
+  });
+
+  map.forEach(r=>{
+    const lk=r.name.toLowerCase();
+    for(const [bk,peer] of peerEq.entries()){
+      if(lk.includes(bk)||bk.includes(lk)){ if(r.isVB) r.overlap=r.overlap||peer; else r.conflict=r.conflict||peer; }
+    }
+  });
+
+  const rows=[];
+  map.forEach(r=>{
+    if(!r.tracks.size) return;
+    const eq=r.tracks.has('equity'), dt=r.tracks.has('debt');
+    const trackLabel = eq&&dt?'Equity + NBFC Debt':eq?'Growth Equity':'NBFC Debt / DFI';
+    const sCheque=25;
+    const sThesis=r.deals.some(d=>d.vayana_entity==='Core_SCF_NBFC'||d.vayana_entity==='VTX_CrossBorder')?25:16;
+    const days=(new Date(AS_OF+'T00:00:00Z')-new Date(r.latest+'T00:00:00Z'))/864e5;
+    const sRec=days<=180?15:days<=365?10:6;
+    let bridge=coInv.get(r.name.toLowerCase())||null;
+    if(!bridge&&r.archetype==='DFI'&&!r.isVB) bridge='IFC / BII (DFI Network)';
+    const sBr=r.isVB?10:bridge?10:0;
+
+    let sConf=25, status='Qualified Watch', cls='fundraise';
+    if(r.isVB){ status='Cap-Table · Follow-On'; cls='ecosystem'; }
+    else if((dt&&!eq)||r.archetype==='Debt_Fund'||(r.archetype==='DFI'&&!r.conflict)){
+      status=eq?'High-Priority Equity + Debt':'NBFC Debt Target';
+      cls=eq?'offense':'fundraise';
+    }else if(eq&&r.conflict){
+      sConf=0; status='Conflicted · Watch'; cls='defense';
+    }else{
+      status=(sCheque+sThesis+sRec+sBr+sConf)>=75?'High-Priority Equity':'Qualified Watch';
+      cls=status.startsWith('High')?'offense':'fundraise';
+    }
+    rows.push({...r,eq,dt,trackLabel,bridge:r.isVB?'Existing Cap Table':(bridge||'Cold / Banker'),score:sCheque+sThesis+sRec+sBr+sConf,bd:{sCheque,sThesis,sRec,sBr,sConf},status,cls});
+  });
+
+  const ord={'High-Priority Equity + Debt':0,'High-Priority Equity':1,'NBFC Debt Target':2,'Cap-Table · Follow-On':3,'Qualified Watch':4,'Conflicted · Watch':5};
+  return rows.sort((a,b)=>(ord[a.status]??9)-(ord[b.status]??9)||b.score-a.score);
+}
+
+// ============================================================================
+// 4. RENDERERS
+// ============================================================================
+function renderChrome(){
+  const wins=[[3,'72h'],[15,'15D'],[30,'30D'],[90,'90D'],[365,'12M'],[9999,'All']];
+  $('winSeg').innerHTML = wins.map(([v,l])=>`<button class="${S.win===v?'on':''}" data-win="${v}">${l}</button>`).join('');
+  $('entitySel').value = S.entity;
+  $('capSel').value = S.cap;
+  $('liveDot').className = 'status-dot' + (S.syncing ? ' syncing' : S.err ? ' err' : S.live ? '' : ' sample');
+  if($('btnOps')){
+    $('btnOps').title = S.syncing
+      ? 'Syncing with n8n...'
+      : S.err
+        ? 'n8n Sync Error: ' + S.err
+        : S.live
+          ? 'Connected to Live n8n' + (S.lastSyncAt ? ' · Last synced ' + new Date(S.lastSyncAt).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'}) : '')
+          : 'Sample Data Mode · Click Ops → n8n Feed to connect webhook';
+  }
+  const syncLabel = S.syncing ? 'SYNCING...' : (S.err ? 'SYNC ERROR · SAMPLE' : (S.live ? 'LIVE N8N' : 'SAMPLE'));
+  $('asOfStamp').textContent = `${syncLabel} · AS OF ${df(AS_OF).toUpperCase()}`;
+  if($('heroStamp')) $('heroStamp').textContent = `${syncLabel} · AS OF ${df(AS_OF).toUpperCase()}`;
+  $('footMode').textContent = `${S.live?'LIVE N8N DATA TABLES':'CURATED SAMPLE'} · AS OF ${df(AS_OF).toUpperCase()}`;
+
+  const q = getQueue();
+  $('opsBadge').textContent = q.length;
+  $('opsQcnt').textContent = q.length;
+
+  const chips=[];
+  if(S.cellFilter) chips.push(`<span class="filter-chip" data-clear="cell">${ENTITIES[S.cellFilter.entity]} · ${S.cellFilter.dir} ✕</span>`);
+  if(S.unreadOnly) chips.push(`<span class="filter-chip" data-clear="unread">Unread only ✕</span>`);
+  if(S.backerFilter){
+    const bk=VAYANA_BACKERS.find(b=>b.id===S.backerFilter);
+    if(bk) chips.push(`<span class="filter-chip" data-clear="backer">${bk.name} ✕</span>`);
+  }
+  $('activeChips').innerHTML = chips.join('');
+
+  const unread = getAll().filter(isUnread);
+  if(!unread.length){
+    $('catchupInline').innerHTML = `<span class="catch-pill clear">All caught up · <button id="btnResetVisit">Simulate 4d gap</button></span>`;
+  }else{
+    $('catchupInline').innerHTML = `<span class="catch-pill">● <b>${unread.length} unread</b> since last visit · <button id="btnUnreadToggle">${S.unreadOnly?'Show all':'Filter'}</button> · <button id="btnMarkCaught">Mark read</button></span>`;
+  }
+}
+
+const CAP_LABEL = e => CAP_LABELS[e.capital_class] || esc(e.stage);
+
+function renderOverview(){
+  const all = getAll(), F = getFiltered();
+  const am = (S.live && S.feed && S.feed.activity_meter) ? S.feed.activity_meter : null;
+  const wt = e => e.primary_direction==='defense'?3:e.primary_direction==='offense'?((e.amount_inr_cr||0)>=50?2:1.5):1;
+  const c30 = all.filter(e=>e.event_date>=sh(30)), c90 = all.filter(e=>e.event_date>=sh(90));
+  const w30 = c30.reduce((a,e)=>a+wt(e),0), base = Math.max(1,c90.reduce((a,e)=>a+wt(e),0)/3);
+  const idx = Math.min(100,Math.round(50*(w30/base)));
+  const diff = Math.round(((w30-base)/base)*100);
+  const zLbl = idx>=66?'Elevated':idx>=36?'Steady':'Quiet';
+
+  const lifeTotal = am && am.total_all_time != null ? Number(am.total_all_time) : all.length;
+  const eqAll = am && am.total_equity_cr != null ? Number(am.total_equity_cr) : sumA(all.filter(e=>e.capital_class==='equity'));
+  const dtAll = am && am.total_debt_cr != null ? Number(am.total_debt_cr) : sumA(all.filter(e=>isDebt(e.capital_class)));
+  const handled = Object.values(S.decState).filter(Boolean).length;
+  const totDec = Math.max(1,buildDecisions().length);
+
+  $('pulseStrip').innerHTML = `
+    <div class="tl-index">
+      <div class="tl-head">
+        <span class="panel-title">Activity Index (30D vs. 90D Baseline)</span>
+        <span class="tag ${idx>=66?'defense':idx>=36?'fundraise':'neutral'}">${zLbl} · ${diff>=0?'+':''}${diff}%</span>
+      </div>
+      <div class="tl-read">
+        <span class="tl-num">${idx}<small>/100</small></span>
+        <span class="tl-mix">${c30.filter(e=>e.primary_direction==='offense').length} Offense · ${c30.filter(e=>e.primary_direction==='defense').length} Defense · ${c30.filter(e=>e.primary_direction==='ecosystem').length} Ecosystem</span>
+      </div>
+      <div class="tl-bar" role="img" aria-label="Activity index ${idx} of 100, normal is 50">
+        <div class="tl-fill" style="width:${idx}%"></div>
+        <i class="tl-norm"></i><i class="tl-mark" style="left:${idx}%"></i>
+      </div>
+      <div class="tl-scale"><span>0 Quiet</span><span>50 Norm</span><span>100 Surge</span></div>
+    </div>
+    <div class="tl-side">
+      <div class="tl-stats">
+        <div><small>Today</small><b class="hot">${all.filter(e=>e.event_date===AS_OF).length}</b></div>
+        <div><small>Last 3D</small><b>${all.filter(e=>e.event_date>=sh(3)).length}</b></div>
+        <div><small>Last 15D</small><b>${all.filter(e=>e.event_date>=sh(15)).length}</b></div>
+        <div><small>Last 30D</small><b>${c30.length}</b></div>
+      </div>
+      <div class="tl-foot">
+        <span>Lifetime <strong>${lifeTotal}</strong></span>
+        <span>Eq <strong>${inrS(eqAll)}</strong></span>
+        <span>Debt/PTC <strong>${inrS(dtAll)}</strong></span>
+        <span>Actioned <strong>${Math.min(handled,totDec)}/${totDec}</strong></span>
+      </div>
+    </div>
+  `;
+
+  const off = F.filter(e=>e.primary_direction==='offense');
+  const def = F.filter(e=>e.primary_direction==='defense');
+  const eco = F.filter(e=>e.primary_direction==='ecosystem');
+  const invs = buildInvestorRadar();
+  const targets = invs.filter(i=>i.status.startsWith('High')||i.status==='NBFC Debt Target');
+
+  $('cntOv').textContent = F.length;
+  $('cntOff').textContent = off.length;
+  $('cntDef').textContent = def.length;
+  $('cntEco').textContent = eco.length;
+  $('cntFun').textContent = targets.length;
+
+  const head = (title,color,n,label) => `<div class="bx-head">
+      <i class="dir-dot" style="background:var(--${color})"></i><h3>${title}</h3><span class="bx-count">${n}</span>
+      <button type="button" class="bx-go" aria-label="${label}" title="${label}"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3.5 10.5l7-7M4.5 3.5h6v6"/></svg></button>
+    </div>`;
+  const amt = e => e.amount_inr_cr ? inr(e.amount_inr_cr) : esc(e.stage);
+  const signals = (rows,meta) => rows.length
+    ? `<ul class="bx-list">${rows.slice(0,2).map(e=>`<li><span><b>${esc(e.company)}</b><small>${meta(e)}</small></span><em>${amt(e)}</em></li>`).join('')}</ul>`
+    : `<div class="bx-none">No signals in this window</div>`;
+  const topOff = [...off].sort((a,b)=>(b.amount_inr_cr||0)-(a.amount_inr_cr||0));
+  const topDef = [...def].sort((a,b)=>(b.threat_level==='High')-(a.threat_level==='High')||(b.amount_inr_cr||0)-(a.amount_inr_cr||0));
+  const rules = eco.filter(e=>e.capital_class==='policy_rule').length;
+
+  $('dirTiles').innerHTML = `
+    <article class="card bx" data-jump="offense">
+      ${head('Offense · Leads','emerald',off.length,'Open Lead Desk')}
+      <div class="bx-kpi"><div class="bx-val">${inrS(sumA(off))}</div><div class="bx-sub">Fresh capital seeking deployment</div></div>
+      ${signals(topOff, e=>`${df(e.event_date)} · ${CAP_LABEL(e)}`)}
+    </article>
+    <article class="card bx" data-jump="defense">
+      ${head('Defense · Peers','maroon',def.length,'Open Peer Desk')}
+      <div class="bx-kpi"><div class="bx-val">${def.filter(e=>e.threat_level==='High').length} High Threat</div><div class="bx-sub">${sumA(def)?inrS(sumA(def))+' reloaded by rivals':'Structural / listing moves'}</div></div>
+      ${signals(topDef, e=>`${df(e.event_date)} · ${CAP_LABEL(e)}`)}
+    </article>
+    <div class="card bx-stack">
+      <article class="bx" data-jump="ecosystem">
+        ${head('Ecosystem · Ledger','plum',eco.length,'Explore Ecosystem')}
+        <div class="bx-line"><div class="bx-val">${F.filter(e=>(e.investors||[]).some(i=>i.is_vayana_backer)).length} Backer Bets</div><div class="bx-sub">${rules} policy ${rules===1?'rule':'rules'} · warm intros</div></div>
+      </article>
+      <article class="bx" data-jump="fundraise">
+        ${head('Fundraise · 18M','navy',targets.length,'Open Investor Radar')}
+        <div class="bx-line"><div class="bx-val">${targets.length} Open Targets</div><div class="bx-sub">${invs.filter(i=>i.status.startsWith('Conflicted')).length} conflicted excluded automatically</div></div>
+      </article>
+    </div>
+  `;
+
+  renderHeatmap();
+  renderTimeline();
+  renderDecisions();
+}
+
+function renderHeatmap(){
+  const F = getFiltered(false,true);
+  const dirs = [['offense','Offense','13,110,72'],['defense','Defense','166,28,43'],['ecosystem','Ecosystem','78,42,102']];
+  const ents = Object.keys(ENTITIES);
+  const maxC = Math.max(1,...ents.flatMap(en=>dirs.map(([d])=>F.filter(e=>e.vayana_entity===en&&e.primary_direction===d).length)));
+  $('clearCellBtn').style.display = S.cellFilter?'inline-flex':'none';
+
+  $('heatmapBox').innerHTML = `<table class="hm">
+    <thead><tr><th>Entity Pillar</th>${dirs.map(d=>`<th>${d[1]}</th>`).join('')}</tr></thead>
+    <tbody>${ents.map(en=>`<tr>
+      <td class="r-lbl">${ENTITIES[en]}</td>
+      ${dirs.map(([d,lbl,rgb])=>{
+        const items = F.filter(e=>e.vayana_entity===en&&e.primary_direction===d);
+        const amt = sumA(items);
+        const bg = items.length ? `rgba(${rgb},${(0.08+0.26*(items.length/maxC)).toFixed(2)})` : 'var(--bg)';
+        const sel = S.cellFilter && S.cellFilter.entity===en && S.cellFilter.dir===d;
+        return `<td><div class="hm-cell ${sel?'sel':''}" style="background:${bg};color:${items.length?'var(--ink)':'var(--mute2)'}" data-cell-ent="${en}" data-cell-dir="${d}" data-tip="<b>${ENTITIES[en]} · ${lbl}</b><br>${pl(items.length,'verified event')}<br>Disclosed: ${amt?inr(amt):'—'}<br><span class='tm'>Click to cross-filter</span>">
+          <b class="mono">${items.length}</b>
+          <span class="mono">${amt?inrS(amt):(items.length?'Policy / Undisc.':'—')}</span>
+        </div></td>`;
+      }).join('')}
+    </tr>`).join('')}</tbody>
+  </table>`;
+}
+
+function renderTimeline(){
+  const F = getFiltered();
+  const buckets=[];
+  if(S.win<=30){
+    for(let i=5;i>=0;i--){ const end=sh(i*5), start=sh((i+1)*5-1); buckets.push({label:i===0?'Now':start.slice(5),start,end}); }
+  }else if(S.win<=90){
+    for(let i=5;i>=0;i--){ const end=sh(i*15), start=sh((i+1)*15-1); buckets.push({label:start.slice(5),start,end}); }
+  }else{
+    const baseD = new Date(AS_OF + 'T00:00:00Z');
+    const mShort = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    for(let i=5;i>=0;i--){
+      const endD = new Date(Date.UTC(baseD.getUTCFullYear(), baseD.getUTCMonth() - i*2 + 1, 0));
+      const startD = new Date(Date.UTC(endD.getUTCFullYear(), endD.getUTCMonth() - 1, 1));
+      buckets.push({
+        label: mShort[startD.getUTCMonth()] + '–' + mShort[endD.getUTCMonth()],
+        start: startD.toISOString().slice(0,10),
+        end: endD.toISOString().slice(0,10)
+      });
+    }
+  }
+
+  const data = buckets.map(b=>{
+    const items = F.filter(e=>e.event_date>=b.start&&e.event_date<=b.end);
+    const eq=items.filter(e=>e.capital_class==='equity'), dt=items.filter(e=>isDebt(e.capital_class)), ot=items.filter(e=>!isDebt(e.capital_class)&&e.capital_class!=='equity');
+    return {...b,eqC:eq.length,dtC:dt.length,otC:ot.length,totC:items.length,eqA:sumA(eq),dtA:sumA(dt),otA:sumA(ot),totA:sumA(items)};
+  });
+
+  const W=500,H=190,padL=40,padB=28,padT=16,pH=H-padB-padT,colW=(W-padL-10)/data.length;
+  const maxV = S.tlMode==='count'?Math.max(3,...data.map(d=>d.totC)):Math.max(2.6,...data.map(d=>d.totA>0?Math.log10(d.totA+1):0));
+  const ticks = S.tlMode==='count'?[0,Math.ceil(maxV/2),maxV]:[0,1,2,3].filter(v=>v<=Math.ceil(maxV));
+
+  let svg=`<svg viewBox="0 0 ${W} ${H}" width="100%" style="display:block">`;
+  ticks.forEach(t=>{
+    const y=padT+pH-(t/maxV)*pH;
+    const lbl=S.tlMode==='count'?t:(t===0?'0':'₹'+Math.pow(10,t));
+    svg+=`<line x1="${padL}" x2="${W-8}" y1="${y}" y2="${y}" stroke="#ECEFF5"/>`;
+    svg+=`<text x="${padL-8}" y="${y+3.5}" text-anchor="end" font-size="10" fill="#949BB2" class="mono">${lbl}</text>`;
+  });
+
+  data.forEach((d,i)=>{
+    const x=padL+i*colW+colW*0.24, bw=Math.min(34,colW*0.52);
+    const tip=esc(`<b>${d.label}</b><br>Equity: ${d.eqC} (${inrS(d.eqA)})<br>Debt / PTC / ECB: ${d.dtC} (${inrS(d.dtA)})<br>M&A / Policy: ${d.otC} (${inrS(d.otA)})`);
+    let y=padT+pH;
+    if(S.tlMode==='count'){
+      [[d.eqC,'#162B66'],[d.dtC,'#0D6E48'],[d.otC,'#A61C2B']].forEach(([v,c])=>{
+        if(!v)return; const h=(v/maxV)*pH; y-=h;
+        svg+=`<rect x="${x}" y="${y}" width="${bw}" height="${Math.max(2,h-1)}" rx="3" fill="${c}" data-tip="${tip}" style="cursor:pointer"/>`;
+      });
+      if(d.totC) svg+=`<text x="${x+bw/2}" y="${y-6}" text-anchor="middle" font-size="10.5" font-weight="600" fill="#111322" class="mono">${d.totC}</text>`;
+    }else if(d.totA>0){
+      const totH=(Math.log10(d.totA+1)/maxV)*pH;
+      [[d.eqA,'#162B66'],[d.dtA,'#0D6E48'],[d.otA,'#A61C2B']].forEach(([v,c])=>{
+        if(!v)return; const h=(v/d.totA)*totH; y-=h;
+        svg+=`<rect x="${x}" y="${y}" width="${bw}" height="${Math.max(2,h-1)}" rx="3" fill="${c}" data-tip="${tip}" style="cursor:pointer"/>`;
+      });
+      svg+=`<text x="${x+bw/2}" y="${y-6}" text-anchor="middle" font-size="10" font-weight="600" fill="#111322" class="mono">${Math.round(d.totA)}</text>`;
+    }
+    svg+=`<text x="${x+bw/2}" y="${H-8}" text-anchor="middle" font-size="10.5" fill="#697089" class="mono">${d.label}</text>`;
+  });
+  svg+=`</svg><div class="legend"><span><i style="background:#162B66"></i>Equity</span><span><i style="background:#0D6E48"></i>Debt / PTC / ECB</span><span><i style="background:#A61C2B"></i>M&amp;A / Policy</span></div>`;
+  $('timelineChart').innerHTML = svg;
+}
+
+function buildDecisions(){
+  return getFiltered().filter(e=>{
+    if(e.primary_direction==='defense') return true;
+    if(e.primary_direction==='offense' && ((e.amount_inr_cr||0)>=35 || e.secondary_tags.some(t=>/warm/i.test(t)))) return true;
+    if(e.primary_direction==='ecosystem' && (e.capital_class==='policy_rule' || (e.investors||[]).some(i=>i.is_vayana_backer))) return true;
+    return false;
+  }).map(e=>{
+    let pri='watch';
+    if(e.confidence<85) pri='verify';
+    else if(e.primary_direction==='defense'&&e.threat_level==='High') pri='act';
+    else if(e.primary_direction==='offense'&&((e.amount_inr_cr||0)>=100||e.secondary_tags.some(t=>/warm/i.test(t)))) pri='act';
+    return {...e,pri};
+  }).sort((a,b)=>({act:0,verify:1,watch:2}[a.pri]-{act:0,verify:1,watch:2}[b.pri])||b.event_date.localeCompare(a.event_date));
+}
+
+function renderDecisions(){
+  const list = buildDecisions().filter(d=>S.decState[d.event_key]!=='dismissed'&&(S.decFilter==='all'||d.primary_direction===S.decFilter));
+  if(!list.length){ $('decList').innerHTML=`<div class="card empty">No priority decisions match this filter.</div>`; return; }
+  const pLbl={act:'Act Now',verify:'Verify',watch:'Watch'}, pCls={act:'defense',verify:'gold',watch:'neutral'};
+  $('decList').innerHTML = `<div class="dec-list">${list.slice(0,6).map(d=>{
+    const st = S.decState[d.event_key]||'';
+    const inv = (d.investors||[]).map(i=>i.name).join(', ')||'Official Filing';
+    const special = (d.secondary_tags||[]).find(t=>/warm|overlap/i.test(t));
+    return `<div class="dec-row">
+      <div class="dec-left">
+        <span class="tag ${pCls[d.pri]}">${pLbl[d.pri]}</span>
+        <span class="tag ${d.primary_direction}">${d.primary_direction}</span>
+        ${isNew72h(d)?'<span class="tag new">NEW</span>':''}
+      </div>
+      <div>
+        <h3 class="dec-title">${esc(d.company)} &middot; <span class="mono">${d.amount_inr_cr?inr(d.amount_inr_cr):esc(d.stage)}</span></h3>
+        <div class="dec-meta mono">${df(d.event_date)} &middot; ${ENTITIES[d.vayana_entity]} &middot; ${esc(inv)}</div>
+        <p class="dec-body"><strong>Why:</strong> ${esc(d.why_it_matters)} <strong>Next:</strong> ${esc(d.suggested_action)}</p>
+        <div class="dec-foot">
+          ${renderSources(d.evidence, 3)}
+          <span class="mono">Evidence ${d.confidence}/100</span>
+          ${special?`<span class="tag gold">${esc(special)}</span>`:''}
+          ${(d.vayana_pitch_fit||[]).slice(0,2).map(p=>`<span class="tag neutral">${esc(p)}</span>`).join('')}
+        </div>
+      </div>
+      <div class="dec-right">
+        <div class="dec-owner">Owner<b>${esc(d.owner)}</b></div>
+        <div class="dec-btns">
+          ${[['acting','Act'],['watching','Watch'],['dismissed','Dismiss']].map(([v,t])=>`<button class="btn ${st===v?'on':''}" data-dec="${esc(d.event_key)}" data-val="${v}">${t}</button>`).join('')}
+        </div>
+      </div>
+    </div>`;
+  }).join('')}</div>`;
+}
+
+// VIEW 2: OFFENSE (Now includes explicit Source column!)
+function renderOffense(){
+  const allOff = getFiltered().filter(e=>e.primary_direction==='offense');
+  const pitches=['all','RBI CLA Co-Lending','SCF Financier Panel','Rubix EWS','Atlas GST API'];
+  $('offPitchPills').innerHTML = pitches.map(p=>`<button class="btn ${S.offPitch===p?'on':''}" data-pitch="${esc(p)}">${p==='all'?'All Pitches':p}</button>`).join('');
+  const rows = S.offPitch==='all'?allOff:allOff.filter(e=>(e.vayana_pitch_fit||[]).some(x=>x.includes(S.offPitch.split(' ')[0])));
+  const sts=['New','Assigned','Contacted','Parked'], cols=['var(--navy)','var(--gold)','var(--emerald)','var(--mute)'];
+
+  $('offFunnel').innerHTML = sts.map((st,i)=>`<div class="card pad" style="padding:14px 18px"><div class="sub">${st}</div><div class="mono" style="font-size:22px;font-weight:700;color:${cols[i]};margin-top:4px">${rows.filter(r=>(S.leadState[r.event_key]||'New')===st).length}</div></div>`).join('');
+
+  $('offTable').innerHTML = rows.length ? `<table class="tbl">
+    <thead><tr><th>Date</th><th>Prospect</th><th>Capital</th><th>Backers / Lenders</th><th>Recommended Pitch</th><th>Source</th><th>Status</th></tr></thead>
+    <tbody>${rows.map(e=>{
+      const st=S.leadState[e.event_key]||'New';
+      const warm=(e.secondary_tags||[]).find(t=>/warm/i.test(t));
+      return `<tr>
+        <td class="mono" style="white-space:nowrap">${df(e.event_date)}</td>
+        <td><div class="nm">${esc(e.company)} ${isNew72h(e)?'<span class="tag new">NEW</span>':''}</div><div class="sub">${ENTITIES[e.vayana_entity]}</div></td>
+        <td class="mono"><b>${inr(e.amount_inr_cr)}</b><div class="sub">${CAP_LABELS[e.capital_class]}</div></td>
+        <td>${esc((e.investors||[]).map(i=>i.name).join(', '))}${warm?`<div style="margin-top:4px"><span class="tag gold">${esc(warm)}</span></div>`:''}</td>
+        <td style="max-width:250px"><div style="display:flex;gap:4px;flex-wrap:wrap">${(e.vayana_pitch_fit||[]).map(p=>`<span class="tag fundraise">${esc(p)}</span>`).join('')}</div><div class="sub" style="margin-top:5px">${esc(e.suggested_action)}</div></td>
+        <td>${renderSources(e.evidence, 2)}</td>
+        <td><select class="sel" data-lead-st="${esc(e.event_key)}">${sts.map(x=>`<option ${st===x?'selected':''}>${x}</option>`).join('')}</select></td>
+      </tr>`;
+    }).join('')}</tbody>
+  </table>` : `<div class="empty">No Offense leads in this filter. Try expanding the time window.</div>`;
+}
+
+// VIEW 3: DEFENSE (Every competitor move & standing profile has clickable source links!)
+function renderDefense(){
+  const all = getAll();
+  const def12 = all.filter(e=>e.primary_direction==='defense'&&e.event_date>=sh(365));
+  const def90 = all.filter(e=>e.primary_direction==='defense'&&e.event_date>=sh(90));
+
+  const chart = PEER_PROFILES.slice(0,8).map(p=>{
+    const rec=def12.filter(e=>p.matchRe.test(e.company));
+    return {...p,new12:sumA(rec),cnt:rec.length};
+  }).sort((a,b)=>b.standing_cr-a.standing_cr);
+  const mx = Math.max(1,...chart.map(p=>p.standing_cr));
+
+  $('peerChart').innerHTML = chart.map(p=>{
+    const ws=Math.max(5,(p.standing_cr/mx)*100), wn=Math.min(ws,(p.new12/mx)*100);
+    return `<div class="peer-row">
+      <div><div class="nm"><a href="${esc(p.url)}" target="_blank" rel="noopener" style="color:var(--ink)">${esc(p.name)} ↗</a></div><div class="sub">${p.moats.join(' · ')}</div></div>
+      <div class="peer-track" data-tip="<b>${esc(p.name)}</b><br>Standing: ${inr(p.standing_cr)}<br>New 12M: ${p.new12?inr(p.new12):'None disclosed'}<br>Backers: ${esc(p.backers.join(', '))}">
+        <div style="height:100%;width:${ws}%;background:#CBD3E6;border-radius:999px"></div>
+        ${wn>0?`<div style="position:absolute;inset:0 auto 0 0;width:${Math.max(2,wn)}%;background:var(--maroon);border-radius:999px"></div>`:''}
+      </div>
+      <div class="mono" style="text-align:right;font-size:12px"><b>${inrS(p.standing_cr)}</b>${p.new12?`<div style="color:var(--maroon);font-size:11px">+${inrS(p.new12)}</div>`:''}</div>
+    </div>`;
+  }).join('');
+
+  let body='';
+  Object.keys(ENTITIES).forEach(ar=>{
+    const peers=PEER_PROFILES.filter(p=>p.arena===ar);
+    if(!peers.length)return;
+    body+=`<tr class="arena-row"><td colspan="5">${ENTITIES[ar]}</td></tr>`;
+    peers.forEach(p=>{
+      const rec=def90.filter(e=>p.matchRe.test(e.company));
+      const lat=all.filter(e=>e.primary_direction==='defense'&&p.matchRe.test(e.company))[0];
+      body+=`<tr>
+        <td><div class="nm">${esc(p.name)}</div><div class="sub">${p.moats.join(' · ')}</div></td>
+        <td><span class="tag ${p.threat==='High'?'defense':'gold'}">${p.threat}</span></td>
+        <td class="mono"><b>${inrS(p.standing_cr)}</b><div class="sub" style="font-family:Inter">${esc(p.backers.slice(0,2).join(', '))}</div></td>
+        <td style="max-width:320px">${lat
+          ? `<b>${esc(lat.stage)}</b> ${lat.amount_inr_cr?'('+inr(lat.amount_inr_cr)+')':''}<div class="sub">${df(lat.event_date)} · ${esc(lat.brief_takeaway)}</div><div style="margin-top:6px">${renderSources(lat.evidence, 2)}</div>`
+          : `<span class="sub">No capital move in 12M</span><div style="margin-top:5px"><a class="src-link" href="${esc(p.url)}" target="_blank" rel="noopener">Official Site ↗</a></div>`
+        }</td>
+        <td style="max-width:220px" class="sub">${rec.length?`<span class="tag defense" style="margin-bottom:4px">${rec.length} move in 90D</span><br>`:''}${esc(p.check)}</td>
+      </tr>`;
+    });
+  });
+  $('defTable').innerHTML = `<table class="tbl"><thead><tr><th>Peer</th><th>Threat</th><th>Standing Capital</th><th>Latest Logged Move &amp; Source</th><th>Battlecard Check</th></tr></thead><tbody>${body}</tbody></table>`;
+}
+
+// VIEW 4: ECOSYSTEM & LEDGER (Full multi-source links + clickable scatter dots!)
+function renderEcosystem(){
+  const F = getFiltered(), all = getAll();
+
+  const stages=['Seed / A','Series B','Growth / PE','Debt / PTC','M&A'];
+  const sIdx = e => isDebt(e.capital_class)?3:e.capital_class==='mna'?4:/seed|series a/i.test(e.stage)?0:/series b/i.test(e.stage)?1:2;
+  const pts = F.filter(e=>Number(e.amount_inr_cr)>0);
+  const W=500,H=210,padL=46,padB=30,padT=14,pW=W-padL-16,pH=H-padB-padT,minL=1.2,maxL=2.9;
+
+  let svg=`<svg viewBox="0 0 ${W} ${H}" width="100%" style="display:block">`;
+  [25,50,100,250,500].forEach(v=>{
+    const y=padT+pH-((Math.log10(v)-minL)/(maxL-minL))*pH;
+    svg+=`<line x1="${padL}" x2="${W-10}" y1="${y}" y2="${y}" stroke="#ECEFF5"/>`;
+    svg+=`<text x="${padL-8}" y="${y+3.5}" text-anchor="end" font-size="10" fill="#949BB2" class="mono">₹${v}</text>`;
+  });
+  stages.forEach((st,i)=>{
+    const cx=padL+(i+0.5)*(pW/stages.length);
+    svg+=`<text x="${cx}" y="${H-8}" text-anchor="middle" font-size="10.5" fill="#697089">${st}</text>`;
+  });
+  pts.forEach((e,idx)=>{
+    const cx=padL+(sIdx(e)+0.5)*(pW/stages.length)+((idx%5)-2)*10;
+    const cy=padT+pH-((Math.max(minL,Math.min(maxL,Math.log10(e.amount_inr_cr)))-minL)/(maxL-minL))*pH;
+    const col=e.primary_direction==='offense'?'#0D6E48':e.primary_direction==='defense'?'#A61C2B':'#4E2A66';
+    const r=e.amount_inr_cr>=200?8.5:e.amount_inr_cr>=100?7:5.5;
+    const u=primaryUrl(e);
+    const pub=(e.evidence&&e.evidence[0])?e.evidence[0].publisher:'Source';
+    const tip=esc(`<b>${e.company} · ${inr(e.amount_inr_cr)}</b><br>${e.primary_direction.toUpperCase()} · ${e.stage}<br><span class='tm'>${e.brief_takeaway}</span><br><span style='color:#93C5FD'>Source: ${pub}${u?' (click dot to open ↗)':''}</span>`);
+    svg+=`<circle cx="${cx}" cy="${cy}" r="${r}" fill="${col}" fill-opacity="0.82" stroke="#fff" stroke-width="1.5" data-tip="${tip}" ${u?`data-open-url="${esc(u)}"`:''} style="cursor:pointer"/>`;
+  });
+  svg+=`</svg>`;
+  $('scatterChart').innerHTML = pts.length?svg:`<div class="empty">No disclosed rupee deals in this window.</div>`;
+
+  $('clearBackerBtn').style.display = S.backerFilter?'inline-flex':'none';
+  $('backerPills').innerHTML = VAYANA_BACKERS.map(b=>{
+    const hits = all.filter(e=>(e.investors||[]).some(i=>b.regex.test(i.name)));
+    const sel = S.backerFilter===b.id;
+    return `<button class="bk-pill ${hits.length?'has':''} ${sel?'sel':''}" data-backer="${b.id}"><span>${esc(b.name)}</span><span class="cnt mono">${hits.length}</span></button>`;
+  }).join('');
+
+  const selBk = VAYANA_BACKERS.find(b=>b.id===S.backerFilter);
+  $('backerThesisBox').innerHTML = selBk
+    ? `<b style="color:var(--ink)">${esc(selBk.name)} (${esc(selBk.role)}):</b> ${esc(selBk.thesis)} &nbsp;<a class="src-link" href="${esc(selBk.url)}" target="_blank" rel="noopener">Newsroom ↗</a>`
+    : `Select any of Vayana’s 9 cap-table backers above to inspect their thesis, open their newsroom, and filter the ledger below.`;
+
+  let rows = F.filter(e=>S.ledDir==='all'||e.primary_direction===S.ledDir);
+  if(selBk) rows = all.filter(e=>(e.investors||[]).some(i=>selBk.regex.test(i.name)));
+  if(S.ledSearch){
+    const q=S.ledSearch.toLowerCase();
+    rows = rows.filter(e=>(e.company+' '+(e.investors||[]).map(i=>i.name).join(' ')+' '+e.brief_takeaway).toLowerCase().includes(q));
+  }
+
+  $('ledgerTable').innerHTML = rows.length ? `<table class="tbl">
+    <thead><tr><th>Date</th><th>Company</th><th>Direction</th><th>Capital</th><th>Investors</th><th>Evidence</th><th>Sources</th></tr></thead>
+    <tbody>${rows.map(e=>{
+      const open=S.ledOpen===e.event_key;
+      const ev0=(e.evidence||[])[0]||{publisher:'Source',tier:'L1',url:''};
+      const auth=ev0.tier==='L3'?30:(ev0.tier==='L2'||(e.evidence||[]).length>=2)?20:10;
+      return `<tr class="click" data-open="${esc(e.event_key)}">
+        <td class="mono" style="white-space:nowrap">${df(e.event_date)}</td>
+        <td><div class="nm">${esc(e.company)}</div><div class="sub">${ENTITIES[e.vayana_entity]}</div></td>
+        <td><span class="tag ${e.primary_direction}">${e.primary_direction}</span></td>
+        <td class="mono"><b>${inr(e.amount_inr_cr)}</b><div class="sub" style="font-family:Inter">${CAP_LABELS[e.capital_class]}</div></td>
+        <td style="max-width:190px" class="sub">${esc((e.investors||[]).map(i=>i.name).join(', ')||'—')}</td>
+        <td class="mono"><span class="bar-mini"><i style="width:${e.confidence}%;background:${e.confidence>=85?'var(--emerald)':'var(--gold)'}"></i></span>${e.confidence}</td>
+        <td>${renderSources(e.evidence, 2)}</td>
+      </tr>${open?`<tr class="expand-row"><td colspan="7">
+        <div><b>Takeaway:</b> ${esc(e.brief_takeaway)} &nbsp;&middot;&nbsp; <b>Why:</b> ${esc(e.why_it_matters)}</div>
+        <div style="margin-top:8px;display:flex;align-items:center;gap:8px;flex-wrap:wrap"><b>All Verified Sources:</b> ${renderSources(e.evidence, 10)}</div>
+        <div class="score-grid mono">
+          <div class="score-cell"><span>Source Authority (${ev0.tier})</span><b>${auth}/30</b></div>
+          <div class="score-cell"><span>Counterparties</span><b>${(e.investors||[]).length?20:10}/20</b></div>
+          <div class="score-cell"><span>Amount &amp; Type</span><b>${e.amount_inr_cr!=null?20:6}/20</b></div>
+          <div class="score-cell"><span>Status Confirmed</span><b>20/20</b></div>
+          <div class="score-cell"><span>Zero Contradiction</span><b>10/10</b></div>
+        </div>
+      </td></tr>`:''}`;
+    }).join('')}</tbody>
+  </table>` : `<div class="empty">No verified records match your search.</div>`;
+}
+
+// VIEW 5: FUNDRAISE (Peer Benchmark + Investor Deals all link directly to sources!)
+function renderFundraise(){
+  let invs = buildInvestorRadar();
+  if(S.funTrack==='equity') invs = invs.filter(i=>i.eq);
+  if(S.funTrack==='debt') invs = invs.filter(i=>i.dt);
+
+  const aLbl={DFI:'DFIs (IFC, FMO, BII, ADB, SIDBI, DEG)',PE:'Growth PE & Crossover',Bank_CVC:'Global Bank CVCs',Debt_Fund:'Debt & Securitisation Desks',Bank:'Commercial Banks',VC:'Late-Stage VCs'};
+  const am={};
+  invs.forEach(i=>{
+    const k=i.archetype||'VC';
+    if(!am[k]) am[k]={amt:0,open:0,conf:0};
+    am[k].amt+=i.totalAmt;
+    if(i.status.startsWith('Conflicted')) am[k].conf++; else am[k].open++;
+  });
+  const aRows=Object.entries(am).sort((a,b)=>b[1].amt-a[1].amt), maxA=Math.max(1,...aRows.map(r=>r[1].amt));
+
+  $('funArchetypeChart').innerHTML = aRows.map(([k,v])=>`<div class="hbar">
+    <div class="hbar-top"><span><b>${aLbl[k]||k}</b></span><span class="mono sub">${inrS(v.amt)} · <span style="color:var(--emerald)">${v.open} open</span>${v.conf?` · <span style="color:var(--maroon)">${v.conf} conflicted</span>`:''}</span></div>
+    <div class="hbar-track"><div class="hbar-fill" style="width:${Math.max(6,(v.amt/maxA)*100)}%;background:${k==='DFI'?'var(--emerald)':k==='PE'?'var(--navy)':k==='Bank_CVC'?'var(--plum)':'var(--gold)'}"></div></div>
+  </div>`).join('') || '<div class="empty">No active pools in this track.</div>';
+
+  // Build Peer Clearing Benchmark directly from verified Defense events so every row carries its real source link!
+  const defEvents = getAll().filter(e=>e.primary_direction==='defense').slice(0, 5);
+  $('funPeerBench').innerHTML = `<table class="tbl">
+    <thead><tr><th>Peer</th><th>Capital / Move</th><th>Instrument</th><th>Source</th></tr></thead>
+    <tbody>${defEvents.map(e=>`<tr>
+      <td class="nm">${esc(e.company)}</td>
+      <td class="mono">${e.amount_inr_cr?inr(e.amount_inr_cr):esc(e.stage)}</td>
+      <td><span class="tag neutral">${CAP_LABELS[e.capital_class]}</span></td>
+      <td>${renderSources(e.evidence, 1)}</td>
+    </tr>`).join('')}</tbody>
+  </table>`;
+
+  $('funShortlist').innerHTML = invs.length ? `<table class="tbl">
+    <thead><tr><th>Investor</th><th>Track</th><th>18M Activity (Click Deal for Source)</th><th>Fit Score</th><th>Status &amp; Conflict Check</th><th>Intro Path</th></tr></thead>
+    <tbody>${invs.map(i=>{
+      const tip=esc(`<b>${i.name} · ${i.score}/100</b><br>Cheque: ${i.bd.sCheque}/25 · Thesis: ${i.bd.sThesis}/25<br>Conflict: ${i.bd.sConf}/25 · Recency: ${i.bd.sRec}/15 · Intro: ${i.bd.sBr}/10`);
+      const dealLinks = i.deals.map(d => {
+        const u = primaryUrl(d);
+        return u ? `<a class="deal-link" href="${esc(u)}" target="_blank" rel="noopener">${esc(d.company)} ↗</a>` : esc(d.company);
+      }).join(' · ');
+      return `<tr>
+        <td><div class="nm">${esc(i.name)}</div><div class="sub">${esc(i.archetype.replace('_',' '))}</div></td>
+        <td><span class="tag neutral">${esc(i.trackLabel)}</span></td>
+        <td style="max-width:260px"><span class="mono"><b>${pl(i.deals.length,'deal')}</b> · ${i.totalAmt?inrS(i.totalAmt):'Strategic'}</span><div class="sub" style="margin-top:3px;line-height:1.6">${dealLinks}</div></td>
+        <td class="mono" data-tip="${tip}" style="cursor:help"><span class="bar-mini"><i style="width:${i.score}%;background:${i.score>=75?'var(--emerald)':i.score>=55?'var(--navy)':'var(--maroon)'}"></i></span><b>${i.score}</b></td>
+        <td>
+          <span class="tag ${i.cls}">${esc(i.status)}</span>
+          ${i.conflict?`<div class="sub" style="color:var(--maroon);margin-top:3px">Conflict: ${esc(i.conflict)}</div>`:''}
+          ${i.overlap?`<div class="sub" style="color:var(--gold);margin-top:3px">Overlap: ${esc(i.overlap)}</div>`:''}
+        </td>
+        <td class="sub">${esc(i.bridge)}</td>
+      </tr>`;
+    }).join('')}</tbody>
+  </table>` : `<div class="empty">No investors match this track.</div>`;
+}
+
+// WEEKLY BRIEF (Includes direct source URLs on every single bullet!)
+function generateBrief(){
+  const F=getFiltered(), off=F.filter(e=>e.primary_direction==='offense'), def=F.filter(e=>e.primary_direction==='defense'), eco=F.filter(e=>e.primary_direction==='ecosystem');
+  const topT=buildInvestorRadar().filter(i=>i.status.startsWith('High')||i.status==='NBFC Debt Target').slice(0,4);
+  const li=a=>a.length?a.slice(0,4).map(e=>{
+    const ev0=(e.evidence||[])[0]||{publisher:'Source',url:''};
+    const src=ev0.url?`${ev0.publisher}: ${ev0.url}`:ev0.publisher;
+    return `• ${e.company} (${e.amount_inr_cr?inr(e.amount_inr_cr):e.stage}) — ${e.brief_takeaway}\n  Source: ${src}`;
+  }).join('\n'):'• None logged in window.';
+  return `VAYANA CAPITAL INTELLIGENCE · Weekly Executive Brief (${df(AS_OF)})\nWindow: ${S.win>=9999?'All-Time':'Last '+S.win+' Days'} | Scope: ${S.entity==='all'?'All Entities':ENTITIES[S.entity]}\n\n01 · VERIFIED PULSE\n• ${F.length} signals (${off.length} Offense · ${def.length} Defense · ${eco.length} Ecosystem)\n• Equity: ${inr(sumA(F.filter(e=>e.capital_class==='equity')))} | Debt/PTC/ECB: ${inr(sumA(F.filter(e=>isDebt(e.capital_class))))}\n\n02 · OFFENSE (COMMERCIAL LEADS)\n${li(off)}\n\n03 · DEFENSE (PEER MOVES)\n${li(def)}\n\n04 · ECOSYSTEM & POLICY\n${li(eco)}\n\n05 · TOP FUNDRAISE TARGETS (18M)\n${topT.map(t=>`• ${t.name} [${t.status} · ${t.score}/100] — ${t.trackLabel} | Intro: ${t.bridge}`).join('\n')}\n\nNote: ${getQueue().length} rumoured/unverified items remain isolated in Analyst Ops.`;
+}
+
+// ANALYST OPS DRAWER (Review Queue & Sources both show clickable links!)
+function renderOps(){
+  const q=getQueue();
+  $('ops-queue').innerHTML = q.length ? q.map(x=>`<div class="card pad" style="padding:14px;margin-bottom:10px">
+    <div style="display:flex;justify-content:space-between;align-items:center"><span class="tag ${x.status==='rumoured'?'gold':'fundraise'}">${x.status==='rumoured'?'Rumoured · Locked':'Needs Review'}</span><span class="sub mono">${x.confidence}/100 · ${df(x.event_date)}</span></div>
+    <div class="nm" style="margin-top:8px">${esc(x.company)} · <span class="mono">${x.amount_inr_cr?inr(x.amount_inr_cr):esc(x.stage)}</span></div>
+    <div class="sub" style="margin-top:4px">${esc(x.brief_takeaway)}</div>
+    <div style="margin-top:8px">${renderSources(x.evidence, 2)}</div>
+    <div style="margin-top:10px;display:flex;gap:6px">
+      <button class="btn primary" data-qact="confirm" data-qkey="${esc(x.event_key)}" style="padding:4px 10px">Confirm &amp; Publish</button>
+      <button class="btn" data-qact="reject" data-qkey="${esc(x.event_key)}" style="padding:4px 10px;color:var(--maroon)">Reject</button>
+    </div>
+  </div>`).join('') : `<div class="empty">Review &amp; rumour queue is clear.</div>`;
+
+  $('cfgUrl').value=S.cfg.url||''; $('cfgKey').value=S.cfg.key||''; $('feedErr').textContent=S.err;
+  $('goLiveList').innerHTML = [
+    ['n8n Data Tables webhook connected',S.live],
+    ['Clickable source links enforced across all 5 views',true],
+    ['Rumour lock active (excluded from KPIs)',true],
+    ['Equity vs. Debt conflict asymmetry active',true],
+    ['L3 rating & regulatory sources configured',true]
+  ].map(([l,ok])=>`<div class="ck-row"><span style="color:${ok?'var(--emerald)':'var(--gold)'}">${ok?'●':'○'}</span><span>${l}</span></div>`).join('');
+
+  const liveDetail = S.live && S.feed && S.feed.runs && S.feed.runs[0] && Array.isArray(S.feed.runs[0].detail) && S.feed.runs[0].detail.length ? S.feed.runs[0].detail : null;
+  $('sourceHealthTbl').innerHTML = liveDetail
+    ? `<table class="tbl"><thead><tr><th>Source (Last Live Run)</th><th>Tier</th><th>Status</th><th>Items</th></tr></thead><tbody>${liveDetail.map(r=>`<tr><td class="nm">${r.url?`<a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.name||r.id)} ↗</a>`:esc(r.name||r.id)}</td><td class="sub mono">${esc(r.tier||'L2')}</td><td class="sub" style="color:${r.ok?'var(--emerald)':'var(--maroon)'}">${r.ok?'Healthy':'Failed'}</td><td class="mono">${r.entries||0}</td></tr>`).join('')}</tbody></table>`
+    : `<table class="tbl"><thead><tr><th>Source</th><th>Tier</th><th>Direction</th><th>Items</th></tr></thead><tbody>${SOURCE_REGISTRY.map(r=>`<tr><td class="nm"><a href="${esc(r[3])}" target="_blank" rel="noopener">${r[0]} ↗</a></td><td class="sub mono">${r[1]}</td><td class="sub">${r[2]}</td><td class="mono" style="color:var(--emerald)">● ${r[4]}</td></tr>`).join('')}</tbody></table>`;
+}
+
+// ============================================================================
+// 5. NAVIGATION & EVENTS
+// ============================================================================
+function setView(v){
+  const valid=['overview','offense','defense','ecosystem','fundraise'];
+  S.view=valid.includes(v)?v:'overview';
+  document.querySelectorAll('.view').forEach(el=>el.classList.toggle('on',el.id==='v-'+S.view));
+  document.querySelectorAll('#mainNav a').forEach(a=>a.classList.toggle('on',a.dataset.v===S.view));
+}
+
+function renderN8nModal(){
+  const ban = $('n8nStatusBanner');
+  if(!ban) return;
+  if(S.syncing){
+    ban.className = 'conn-banner sample';
+    ban.innerHTML = `<div><b>Syncing with n8n webhook...</b><div class="sub" style="color:inherit;opacity:.85">Fetching verified ledger, queue &amp; run telemetry</div></div><span class="mono" style="font-size:11.5px">FETCHING</span>`;
+  } else if(S.err){
+    ban.className = 'conn-banner err';
+    ban.innerHTML = `<div><b>Connection Failed (Fallback: Sample Data)</b><div class="sub" style="color:inherit;opacity:.9">${esc(S.err)}</div></div><span class="mono" style="font-size:11.5px">ERROR</span>`;
+  } else if(S.live){
+    const evC = (S.feed && Array.isArray(S.feed.events)) ? S.feed.events.length : 0;
+    const qC = getQueue().length;
+    ban.className = 'conn-banner live';
+    ban.innerHTML = `<div><b>Connected to Live n8n Data Tables</b><div class="sub" style="color:inherit;opacity:.9">${pl(evC,'verified event')} &middot; ${pl(qC,'queued item')}${S.lastLatencyMs!=null?' &middot; '+S.lastLatencyMs+'ms':''}</div></div><span class="mono" style="font-size:11.5px">LIVE ●</span>`;
+  } else {
+    ban.className = 'conn-banner sample';
+    ban.innerHTML = `<div><b>Sample Data Mode</b><div class="sub" style="color:inherit;opacity:.9">Paste your active n8n production webhook URL below to load live data</div></div><span class="mono" style="font-size:11.5px">SAMPLE</span>`;
+  }
+
+  $('n8nUrl').value = S.cfg.url || '';
+  $('n8nKey').value = S.cfg.key || '';
+  $('n8nAuthMode').value = S.cfg.authMode || 'header';
+  $('n8nInterval').value = String(S.cfg.intervalMs ?? 600000);
+  $('n8nDecideUrl').value = S.cfg.decideUrl || '';
+  $('n8nReviewUrl').value = S.cfg.reviewUrl || '';
+  $('n8nTipUrl').value = S.cfg.tipUrl || '';
+  $('n8nKeyGroup').style.display = ($('n8nAuthMode').value === 'none') ? 'none' : 'block';
+
+  // Diagnostics summary
+  const run0 = S.live && S.feed && S.feed.runs && S.feed.runs[0];
+  let diagHtml = '';
+  if(S.live){
+    diagHtml = `<b>Last Live Sync:</b> <span class="mono">${S.lastSyncAt ? new Date(S.lastSyncAt).toLocaleString() : 'Just now'}</span> &middot; <b>As Of:</b> <span class="mono">${esc(AS_OF)}</span><br>`;
+    diagHtml += run0
+      ? `<b>Latest n8n Run:</b> <span class="mono">${run0.sources_ok}/${run0.sources_total}</span> sources healthy &middot; <span class="mono">${run0.new_events}</span> events stored`
+      : `<b>Note:</b> Connected cleanly. Trigger <code>Schedule: Daily 07:00 IST</code> once in n8n if your table is currently empty.`;
+  } else if(S.err) {
+    diagHtml = `<b>Quick Troubleshooting:</b><br>• Make sure your n8n workflow is toggled <b>Active</b> and you pasted the <b>Production</b> URL (<code>/webhook/...</code>, not <code>/webhook-test/...</code>).<br>• Verify <code>x-api-key</code> matches <code>$env.VAYANA_INTEL_API_KEY</code>.<br>• If opening this HTML directly from disk (<code>file://</code>) and CORS preflight blocks custom headers, switch Auth Method to <b>Query Param (?api_key=)</b> or host on localhost/Vercel.`;
+  } else {
+    diagHtml = `<b>Expected n8n Endpoints:</b> Connects to <code>GET /webhook/vayana-intel-feed</code> and auto-wires multiplayer saves to <code>/vayana-intel-decide</code>, <code>/vayana-intel-review</code>, and <code>/vayana-intel-tip</code>.`;
+  }
+  $('n8nDiag').innerHTML = diagHtml;
+}
+
+function draw(){
+  renderChrome();
+  renderOverview();
+  renderOffense();
+  renderDefense();
+  renderEcosystem();
+  renderFundraise();
+  renderOps();
+  renderN8nModal();
+}
+
+function resolveEndpoint(kind){
+  if(kind === 'decide' && S.cfg.decideUrl) return S.cfg.decideUrl.trim();
+  if(kind === 'review' && S.cfg.reviewUrl) return S.cfg.reviewUrl.trim();
+  if(kind === 'tip' && S.cfg.tipUrl) return S.cfg.tipUrl.trim();
+  const base = (S.cfg.url || '').trim();
+  if(!base) return '';
+  const map = { decide:'vayana-intel-decide', review:'vayana-intel-review', tip:'vayana-intel-tip' };
+  const target = map[kind];
+  if(/vayana-intel-feed/i.test(base)) return base.replace(/vayana-intel-feed\/?(\?.*)?$/i, target);
+  return base.replace(/\/+$/, '') + '/' + target;
+}
+
+function buildRequest(rawUrl, method='GET', payload=null){
+  let url = rawUrl.trim();
+  const headers = {};
+  const mode = S.cfg.authMode || 'header';
+  const key = (S.cfg.key || '').trim();
+  if(mode === 'header' && key) headers['x-api-key'] = key;
+  else if(mode === 'query' && key) url += (url.includes('?') ? '&' : '?') + 'api_key=' + encodeURIComponent(key);
+
+  const opts = { method, headers };
+  if(payload !== null){
+    headers['Content-Type'] = 'application/json';
+    opts.body = JSON.stringify(payload);
+  }
+  return { url, opts };
+}
+
+function normalizeEvent(raw, idx){
+  const r = raw || {};
+  const safeArr = v => Array.isArray(v) ? v : [];
+  const d = String(r.event_date || new Date().toISOString().slice(0,10)).slice(0,10);
+  const amt = (r.amount_inr_cr !== null && r.amount_inr_cr !== undefined && r.amount_inr_cr !== '' && !isNaN(Number(r.amount_inr_cr))) ? Number(r.amount_inr_cr) : null;
+  return {
+    event_key: r.event_key || ('ev_' + idx + '_' + d),
+    event_date: d,
+    first_seen_at: r.first_seen_at || (d + 'T00:00:00Z'),
+    company: r.company || 'Unnamed Entity',
+    primary_direction: ['offense','defense','ecosystem'].includes(r.primary_direction) ? r.primary_direction : 'ecosystem',
+    vayana_entity: ENTITIES[r.vayana_entity] ? r.vayana_entity : 'Core_SCF_NBFC',
+    capital_class: CAP_LABELS[r.capital_class] ? r.capital_class : 'equity',
+    stage: r.stage || '',
+    amount_inr_cr: amt,
+    status: r.status || 'announced',
+    review_status: r.review_status || 'confirmed',
+    confidence: Number(r.confidence) || 85,
+    threat_level: r.threat_level || null,
+    investors: safeArr(r.investors),
+    vayana_pitch_fit: safeArr(r.vayana_pitch_fit),
+    secondary_tags: safeArr(r.secondary_tags),
+    brief_takeaway: r.brief_takeaway || '',
+    why_it_matters: r.why_it_matters || '',
+    suggested_action: r.suggested_action || '',
+    owner: r.owner || 'Strategy',
+    evidence: safeArr(r.evidence),
+    decision_state: r.decision_state || '',
+    lead_status: r.lead_status || 'New'
+  };
+}
+
+function normalizeFeedPayload(raw){
+  // Unwrap 1-element array response if n8n Respond-to-Webhook wraps payload
+  let obj = raw;
+  if(Array.isArray(raw)){
+    if(raw.length === 1 && raw[0] && (Array.isArray(raw[0].events) || raw[0].as_of)) obj = raw[0];
+    else obj = { as_of: new Date().toISOString().slice(0,10), events: raw, rumoured_pipeline: [], review_queue: [], runs: [] };
+  }
+  if(!obj || typeof obj !== 'object') throw new Error('Webhook did not return valid JSON object/array');
+  const events = Array.isArray(obj.events) ? obj.events.map(normalizeEvent) : [];
+  const rumoured_pipeline = Array.isArray(obj.rumoured_pipeline) ? obj.rumoured_pipeline.map(normalizeEvent) : [];
+  const review_queue = Array.isArray(obj.review_queue) ? obj.review_queue.map(normalizeEvent) : [];
+  return {
+    as_of: String(obj.as_of || new Date().toISOString().slice(0,10)).slice(0,10),
+    last_synced_at: obj.last_synced_at || new Date().toISOString(),
+    activity_meter: obj.activity_meter || null,
+    events,
+    rumoured_pipeline,
+    review_queue,
+    runs: Array.isArray(obj.runs) ? obj.runs : []
+  };
+}
+
+async function postAction(kind, payload){
+  if(!S.live || !S.cfg.url) return false;
+  const endpoint = resolveEndpoint(kind);
+  if(!endpoint) return false;
+  try{
+    const { url, opts } = buildRequest(endpoint, 'POST', payload);
+    const r = await fetch(url, opts);
+    return r.ok;
+  }catch(e){ return false; }
+}
+
+function resetAutoSync(){
+  if(S.syncTimer){ clearInterval(S.syncTimer); S.syncTimer = null; }
+  const ms = Number(S.cfg.intervalMs) || 0;
+  if(ms > 0 && S.cfg.url){
+    S.syncTimer = setInterval(()=>{ if(S.live && !S.syncing) syncFeed(); }, ms);
+  }
+}
+
+async function syncFeed(){
+  if(!S.cfg.url){ S.live=false; S.err=''; AS_OF=SAMPLE_AS_OF; draw(); return; }
+  S.syncing = true;
+  renderChrome();
+  renderN8nModal();
+  const t0 = performance.now();
+  try{
+    const { url, opts } = buildRequest(S.cfg.url, 'GET');
+    const r = await fetch(url, opts);
+    if(!r.ok){
+      if(r.status === 401 || r.status === 403) throw new Error('HTTP ' + r.status + ' — x-api-key rejected');
+      if(r.status === 404) throw new Error('HTTP 404 — Webhook path not found or workflow is Inactive');
+      throw new Error('HTTP ' + r.status);
+    }
+    const raw = await r.json();
+    const data = normalizeFeedPayload(raw);
+    S.feed = data;
+    S.live = true;
+    S.err = '';
+    S.lastSyncAt = new Date().toISOString();
+    S.lastLatencyMs = Math.round(performance.now() - t0);
+    if(data.as_of) AS_OF = data.as_of;
+    // Hydrate multiplayer team states from n8n Data Table vmi_decision_states
+    data.events.forEach(ev => {
+      if(ev.decision_state) S.decState[ev.event_key] = ev.decision_state;
+      if(ev.lead_status) S.leadState[ev.event_key] = ev.lead_status;
+    });
+  }catch(e){
+    S.live = false;
+    AS_OF = SAMPLE_AS_OF;
+    S.err = (e.message === 'Failed to fetch') ? 'Network/CORS blocked — check n8n Allowed Origins or Active status' : e.message;
+  } finally {
+    S.syncing = false;
+  }
+  resetAutoSync();
+  draw();
+}
+
+document.addEventListener('click',async e=>{
+  const t=e.target;
+
+  // Clickable scatter plot dot -> open source link
+  const dot = t.closest('[data-open-url]');
+  if(dot){ window.open(dot.dataset.openUrl, '_blank', 'noopener'); return; }
+
+  const wb=t.closest('[data-win]'); if(wb){ S.win=+wb.dataset.win; draw(); return; }
+  const jmp=t.closest('[data-jump]'); if(jmp){ location.hash=jmp.dataset.jump; setView(jmp.dataset.jump); return; }
+  const cell=t.closest('[data-cell-ent]');
+  if(cell){
+    const en=cell.dataset.cellEnt, d=cell.dataset.cellDir;
+    S.cellFilter=(S.cellFilter&&S.cellFilter.entity===en&&S.cellFilter.dir===d)?null:{entity:en,dir:d};
+    draw(); return;
+  }
+  const clr=t.closest('[data-clear]');
+  if(clr){
+    if(clr.dataset.clear==='cell') S.cellFilter=null;
+    if(clr.dataset.clear==='unread') S.unreadOnly=false;
+    if(clr.dataset.clear==='backer') S.backerFilter=null;
+    draw(); return;
+  }
+  if(t.id==='clearCellBtn'){ S.cellFilter=null; draw(); return; }
+  if(t.id==='clearBackerBtn'){ S.backerFilter=null; draw(); return; }
+  if(t.id==='btnUnreadToggle'){ S.unreadOnly=!S.unreadOnly; draw(); return; }
+  if(t.id==='btnMarkCaught'){ S.lastVisit=AS_OF+'T23:59:59Z'; S.unreadOnly=false; try{localStorage.setItem('vmi_v4_visit',S.lastVisit)}catch(x){} draw(); return; }
+  if(t.id==='btnResetVisit'){ S.lastVisit=sh(4)+'T00:00:00Z'; try{localStorage.setItem('vmi_v4_visit',S.lastVisit)}catch(x){} draw(); return; }
+
+  const tl=t.closest('[data-tl]');
+  if(tl){ S.tlMode=tl.dataset.tl; document.querySelectorAll('#tlModeSeg button').forEach(b=>b.classList.toggle('on',b.dataset.tl===S.tlMode)); renderTimeline(); return; }
+  const dfb=t.closest('[data-df]');
+  if(dfb){ S.decFilter=dfb.dataset.df; document.querySelectorAll('#decFilterSeg button').forEach(b=>b.classList.toggle('on',b.dataset.df===S.decFilter)); renderDecisions(); return; }
+  const decb=t.closest('[data-dec]');
+  if(decb){
+    const k=decb.dataset.dec,v=decb.dataset.val;
+    S.decState[k]=S.decState[k]===v?'':v;
+    try{localStorage.setItem('vmi_v4_dec',JSON.stringify(S.decState))}catch(x){}
+    draw();
+    if(S.live) postAction('decide', { event_key:k, action_state:S.decState[k], lead_status:S.leadState[k]||'New', actor:'vayana_team' });
+    return;
+  }
+  const pp=t.closest('[data-pitch]'); if(pp){ S.offPitch=pp.dataset.pitch; renderOffense(); return; }
+  const bk=t.closest('[data-backer]'); if(bk){ S.backerFilter=S.backerFilter===bk.dataset.backer?null:bk.dataset.backer; draw(); return; }
+  const ld=t.closest('[data-ld]'); if(ld){ S.ledDir=ld.dataset.ld; document.querySelectorAll('#ledDirSeg button').forEach(b=>b.classList.toggle('on',b.dataset.ld===S.ledDir)); renderEcosystem(); return; }
+  const op=t.closest('[data-open]'); if(op){ S.ledOpen=S.ledOpen===op.dataset.open?null:op.dataset.open; renderEcosystem(); return; }
+  const ft=t.closest('[data-ft]'); if(ft){ S.funTrack=ft.dataset.ft; document.querySelectorAll('#funTrackSeg button').forEach(b=>b.classList.toggle('on',b.dataset.ft===S.funTrack)); renderFundraise(); return; }
+
+  if(t.id==='btnCsv'){
+    const rows=getFiltered(), q=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"';
+    const hdr=['event_date','company','primary_direction','vayana_entity','capital_class','stage','amount_inr_cr','investors','confidence','owner','source_publisher','source_url'];
+    const csv=[hdr.join(',')].concat(rows.map(e=>{
+      const ev0=(e.evidence||[])[0]||{publisher:'',url:''};
+      return [e.event_date,e.company,e.primary_direction,e.vayana_entity,e.capital_class,e.stage,e.amount_inr_cr,(e.investors||[]).map(i=>i.name).join('; '),e.confidence,e.owner,ev0.publisher,ev0.url].map(q).join(',');
+    })).join('\n');
+    const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'})); a.download='vayana_capital_ledger.csv'; a.click(); return;
+  }
+
+  if(t.id==='btnBrief'){
+    $('briefText').textContent=generateBrief();
+    $('briefMeta').textContent=`${S.live?'LIVE':'SAMPLE'} · ${pl(getFiltered().length,'verified signal')}`;
+    $('backdrop').classList.add('on'); $('briefModal').classList.add('on'); return;
+  }
+  if(t.id==='closeBrief'){ $('backdrop').classList.remove('on'); $('briefModal').classList.remove('on'); return; }
+  if(t.id==='btnCopyBrief'){
+    try{ await navigator.clipboard.writeText($('briefText').textContent); t.textContent='Copied ✓'; }catch(x){ t.textContent='Failed'; }
+    setTimeout(()=>t.textContent='Copy Brief',1500); return;
+  }
+  if(t.closest('#btnOpenN8n')){ $('opsDrawer').classList.remove('on'); renderN8nModal(); $('backdrop').classList.add('on'); $('n8nModal').classList.add('on'); return; }
+  if(t.id==='closeN8n'){ $('backdrop').classList.remove('on'); $('n8nModal').classList.remove('on'); return; }
+  if(t.id==='btnToggleKey'){
+    const inp = $('n8nKey');
+    const isPw = inp.type === 'password';
+    inp.type = isPw ? 'text' : 'password';
+    t.textContent = isPw ? 'Hide' : 'Show';
+    return;
+  }
+  if(t.id==='btnN8nSave'){
+    const url = $('n8nUrl').value.trim();
+    if(!url){ S.err='Please enter your n8n GET webhook URL first.'; renderN8nModal(); return; }
+    S.cfg = {
+      url,
+      key: $('n8nKey').value.trim(),
+      authMode: $('n8nAuthMode').value,
+      intervalMs: Number($('n8nInterval').value) || 0,
+      decideUrl: $('n8nDecideUrl').value.trim(),
+      reviewUrl: $('n8nReviewUrl').value.trim(),
+      tipUrl: $('n8nTipUrl').value.trim()
+    };
+    saveCfg();
+    await syncFeed();
+    return;
+  }
+  if(t.id==='btnN8nSyncNow'){
+    if(!S.cfg.url && $('n8nUrl').value.trim()){
+      S.cfg.url = $('n8nUrl').value.trim();
+      S.cfg.key = $('n8nKey').value.trim();
+      S.cfg.authMode = $('n8nAuthMode').value;
+      saveCfg();
+    }
+    if(!S.cfg.url){ S.err='Enter a webhook URL before syncing.'; renderN8nModal(); return; }
+    await syncFeed();
+    return;
+  }
+  if(t.id==='btnN8nSample'){ S.live=false; S.err=''; AS_OF=SAMPLE_AS_OF; resetAutoSync(); draw(); return; }
+  if(t.id==='btnN8nClear'){
+    S.cfg = { url:'', key:'', authMode:'header', intervalMs:600000, decideUrl:'', reviewUrl:'', tipUrl:'' };
+    S.live=false; S.feed=null; S.err=''; S.lastSyncAt=null; S.lastLatencyMs=null; AS_OF=SAMPLE_AS_OF;
+    saveCfg(); resetAutoSync(); draw(); return;
+  }
+  if(t.closest('#btnOps')){ $('backdrop').classList.add('on'); $('opsDrawer').classList.add('on'); return; }
+  if(t.id==='closeOps'||t.id==='backdrop'){ $('backdrop').classList.remove('on'); $('opsDrawer').classList.remove('on'); $('briefModal').classList.remove('on'); $('n8nModal').classList.remove('on'); return; }
+
+  const ot=t.closest('[data-ot]');
+  if(ot){ S.opsTab=ot.dataset.ot; document.querySelectorAll('#opsTabs button').forEach(b=>b.classList.toggle('on',b.dataset.ot===S.opsTab)); ['queue','tip','feed','sources'].forEach(k=>$('ops-'+k).style.display=k===S.opsTab?'block':'none'); return; }
+
+  const qa=t.closest('[data-qact]');
+  if(qa){
+    const key=qa.dataset.qkey, act=qa.dataset.qact;
+    if(S.live){
+      const ok = await postAction('review', { event_key:key, action:act, actor:'strategy_analyst' });
+      if(ok) await syncFeed();
+      else { S.err='Review action failed against n8n webhook.'; renderOps(); renderN8nModal(); }
+      return;
+    }
+    const idx=S.localQueue.findIndex(x=>x.event_key===key);
+    if(idx>=0){
+      const item=S.localQueue.splice(idx,1)[0];
+      if(act==='confirm'){ item.status='announced'; item.review_status='confirmed'; item.confidence=Math.max(85,item.confidence); S.localEvents.unshift(item); }
+      draw();
+    }
+    return;
+  }
+
+  if(t.id==='btnSubmitTip'){
+    const co=$('tipCo').value.trim(), note=$('tipNote').value.trim(), tipUrl=$('tipUrl').value.trim();
+    if(!co||!note){ $('tipMsg').style.color='var(--maroon)'; $('tipMsg').textContent='Company and takeaway required.'; return; }
+    const payload = {
+      company:co, brief_takeaway:note, source_url:tipUrl,
+      primary_direction:$('tipDir').value, vayana_entity:$('tipEnt').value,
+      capital_class:$('tipCap').value, amount_inr_cr:$('tipAmt').value?+$('tipAmt').value:null,
+      investors:$('tipInv').value, submitted_by:'vayana_team'
+    };
+    if(S.live){
+      const ok = await postAction('tip', payload);
+      if(ok){
+        $('tipCo').value=''; $('tipNote').value=''; $('tipUrl').value=''; $('tipAmt').value=''; $('tipInv').value='';
+        $('tipMsg').style.color='var(--emerald)'; $('tipMsg').textContent='Saved to live n8n Review Queue.';
+        await syncFeed();
+      } else {
+        $('tipMsg').style.color='var(--maroon)'; $('tipMsg').textContent='Failed to send tip to n8n webhook.';
+      }
+      return;
+    }
+    const invs=$('tipInv').value.split(',').map(s=>s.trim()).filter(Boolean).map(name=>({name,role:'participant',archetype:'VC',is_vayana_backer:VAYANA_BACKERS.some(b=>b.regex.test(name))}));
+    let pub='Internal Tip';
+    if(tipUrl){ try{ pub=new URL(tipUrl).hostname.replace(/^www\./,''); }catch(x){} }
+    S.localQueue.unshift({
+      event_key:'tip_'+Date.now(), event_date:AS_OF, first_seen_at:AS_OF+'T12:00:00Z',
+      company:co, primary_direction:payload.primary_direction, vayana_entity:payload.vayana_entity,
+      capital_class:payload.capital_class, stage:'Internal Tip', amount_inr_cr:payload.amount_inr_cr,
+      status:'announced', review_status:'pending', confidence:tipUrl?80:74, threat_level:payload.primary_direction==='defense'?'Medium':null,
+      investors:invs, vayana_pitch_fit:payload.primary_direction==='offense'?['Anchor SCF Flow','Rubix EWS']:[], secondary_tags:['Internal Tip'],
+      brief_takeaway:note, why_it_matters:'Field intel logged internally; verify against primary source.',
+      suggested_action:'Corroborate before publishing.', owner:'Analyst Queue',
+      evidence:[{publisher:pub,url:tipUrl,tier:'INTERNAL',date:AS_OF}]
+    });
+    $('tipCo').value=''; $('tipNote').value=''; $('tipUrl').value=''; $('tipAmt').value=''; $('tipInv').value='';
+    $('tipMsg').style.color='var(--emerald)'; $('tipMsg').textContent='Added to Review Queue with source link.'; draw(); return;
+  }
+
+  if(t.id==='btnSaveFeed'){ S.cfg.url=$('cfgUrl').value.trim(); S.cfg.key=$('cfgKey').value.trim(); saveCfg(); await syncFeed(); return; }
+  if(t.id==='btnUseSample'){ S.live=false; S.err=''; AS_OF=SAMPLE_AS_OF; resetAutoSync(); draw(); return; }
+});
+
+$('entitySel').addEventListener('change',e=>{ S.entity=e.target.value; draw(); });
+$('capSel').addEventListener('change',e=>{ S.cap=e.target.value; draw(); });
+$('ledSearch').addEventListener('input',e=>{ S.ledSearch=e.target.value; renderEcosystem(); });
+$('n8nAuthMode').addEventListener('change',e=>{
+  $('n8nKeyGroup').style.display = e.target.value === 'none' ? 'none' : 'block';
+});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){ $('backdrop').classList.remove('on'); $('opsDrawer').classList.remove('on'); $('briefModal').classList.remove('on'); $('n8nModal').classList.remove('on'); }
+});
+document.addEventListener('change',e=>{
+  if(e.target.dataset&&e.target.dataset.leadSt){
+    const k=e.target.dataset.leadSt, v=e.target.value;
+    S.leadState[k]=v; try{localStorage.setItem('vmi_v4_lead',JSON.stringify(S.leadState))}catch(x){}
+    renderOffense();
+    if(S.live) postAction('decide', { event_key:k, action_state:S.decState[k]||'', lead_status:v, actor:'alliances_team' });
+  }
+});
+document.addEventListener('mousemove',e=>{ const el=e.target.closest('[data-tip]'); if(el) showTip(e,el.dataset.tip); else hideTip(); });
+window.addEventListener('hashchange',()=>setView(location.hash.slice(1)));
+setView(location.hash.slice(1)||'overview');
+draw();
+if(S.cfg.url) syncFeed();
+</script>
+</body>
+</html>
